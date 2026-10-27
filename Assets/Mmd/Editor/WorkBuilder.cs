@@ -204,6 +204,8 @@ namespace MmdStudio.Editor
             var pipelineSettings = new SerializedObject(pipeline);
             pipelineSettings.FindProperty("m_SupportsLightLayers").boolValue = true;
             pipelineSettings.FindProperty("m_SoftShadowsSupported").boolValue = true;
+            pipelineSettings.FindProperty("m_AdditionalLightsPerObjectLimit").intValue = 8;
+            pipelineSettings.FindProperty("m_AdditionalLightShadowsSupported").boolValue = true;
             pipelineSettings.ApplyModifiedPropertiesWithoutUndo();
             StageMaterials.ConfigureRenderer(rendererData, pipeline, output);
             StarRailMaterials.ConfigureRenderer(rendererData);
@@ -269,9 +271,9 @@ namespace MmdStudio.Editor
             keyData.shadowRenderingLayers = 2;
             RenderSettings.sun = light;
             RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color(0.42f, 0.43f, 0.44f);
-            RenderSettings.ambientEquatorColor = new Color(0.30f, 0.29f, 0.28f);
-            RenderSettings.ambientGroundColor = new Color(0.16f, 0.14f, 0.13f);
+            RenderSettings.ambientSkyColor = new Color(0.43f, 0.43f, 0.44f);
+            RenderSettings.ambientEquatorColor = new Color(0.32f, 0.30f, 0.28f);
+            RenderSettings.ambientGroundColor = new Color(0.17f, 0.15f, 0.13f);
             // Scene-only bounce and ceiling lights leave the toon character under its existing key light.
             foreach (float yaw in new[] { 120f, 180f })
             {
@@ -279,20 +281,22 @@ namespace MmdStudio.Editor
                 bounce.type = LightType.Directional;
                 bounce.transform.rotation = Quaternion.Euler(40, yaw, 0);
                 bounce.color = yaw == 120 ? new Color(0.90f, 0.94f, 1) : new Color(1, 0.95f, 0.88f);
-                bounce.intensity = yaw == 120 ? 0.5f : 0.35f;
+                bounce.intensity = yaw == 120 ? 0.35f : 0.22f;
                 bounce.cullingMask = ~(1 << 8);
                 bounce.shadows = LightShadows.None;
             }
-            foreach (float depth in new[] { 0.4f, -5f })
+            foreach (float depth in new[] { 4f, 0.4f, -5f, -9f })
             {
                 var interior = new GameObject("Ceiling light " + depth).AddComponent<Light>();
                 interior.type = LightType.Point;
-                interior.transform.position = new Vector3(0, 2.65f, depth);
-                interior.color = new Color(1, 0.92f, 0.82f);
-                interior.intensity = 10;
-                interior.range = 13;
+                interior.transform.position = new Vector3(0, 2.85f, depth);
+                interior.color = new Color(1, 0.96f, 0.90f);
+                interior.intensity = 14;
+                interior.range = 6;
                 interior.cullingMask = ~(1 << 8);
-                interior.shadows = LightShadows.None;
+                interior.shadows = depth == 0.4f || depth == -5f ? LightShadows.Soft : LightShadows.None;
+                interior.shadowBias = 0.05f;
+                interior.shadowNormalBias = 0.2f;
             }
             var player = new GameObject("Work playback").AddComponent<WorkPlayback>();
             player.animator = animator;

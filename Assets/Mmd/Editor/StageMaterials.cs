@@ -31,7 +31,6 @@ namespace MmdStudio.Editor
         {
             string path = output + "/" + Path.GetFileName(stem) + "-metal-gloss.asset";
             var packed = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
-            if (packed) return packed;
             var metal = DataMap(stem + "_Metalness.png");
             var gloss = DataMap(stem + "_Gloss.png");
             if (!metal || !gloss) return null;
@@ -40,12 +39,38 @@ namespace MmdStudio.Editor
                 for (int x = 0; x < gloss.width; x++)
                 {
                     int i = y * gloss.width + x;
-                    pixels[i] = new Color(metal.GetPixelBilinear(x / (float)gloss.width, y / (float)gloss.height).r * 0.65f, 0, 0, 0.15f + pixels[i].r * 0.55f);
+                    pixels[i] = new Color(metal.GetPixelBilinear(x / (float)gloss.width, y / (float)gloss.height).r, 0, 0, 0.15f + pixels[i].r * 0.55f);
                 }
-            packed = new Texture2D(gloss.width, gloss.height, TextureFormat.RGBA32, true, true) { name = Path.GetFileName(stem) + " metallic/smoothness" };
+            bool create = !packed;
+            if (create) packed = new Texture2D(gloss.width, gloss.height, TextureFormat.RGBA32, true, true) { name = Path.GetFileName(stem) + " metallic/smoothness" };
             packed.SetPixels(pixels); packed.Apply();
-            AssetDatabase.CreateAsset(packed, path);
+            if (create) AssetDatabase.CreateAsset(packed, path);
+            else EditorUtility.SetDirty(packed);
             return packed;
+        }
+
+        // Fit the pale blue metal panels to the game reference while preserving warm trim and glass alpha.
+        static Texture2D PanelAlbedo(string source, string output, Texture2D original)
+        {
+            var importer = (TextureImporter)AssetImporter.GetAtPath(source);
+            if (!importer.isReadable) { importer.isReadable = true; importer.SaveAndReimport(); }
+            if (!original) original = AssetDatabase.LoadAssetAtPath<Texture2D>(source);
+            var pixels = original.GetPixels();
+            for (int i = 0; i < pixels.Length; i++)
+            {
+                var color = pixels[i];
+                float blue = Mathf.InverseLerp(0.005f, 0.04f, Mathf.Min(color.b - color.g, color.g - color.r));
+                float mask = Mathf.SmoothStep(0, 1, blue) * Mathf.InverseLerp(0.25f, 0.5f, color.b);
+                pixels[i] = Color.Lerp(color, new Color(color.r * 0.55f, color.g * 0.65f, color.b * 0.85f, color.a), mask);
+            }
+            string path = output + "/" + Path.GetFileNameWithoutExtension(source) + "-panels.asset";
+            var result = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            bool create = !result;
+            if (create) result = new Texture2D(original.width, original.height, TextureFormat.RGBA32, true, false) { name = Path.GetFileNameWithoutExtension(source) + " blue panels" };
+            result.SetPixels(pixels); result.Apply();
+            if (create) AssetDatabase.CreateAsset(result, path);
+            else EditorUtility.SetDirty(result);
+            return result;
         }
 
         // The supplied A2 mask preserves opaque window frames while opening the gray glass regions.
@@ -71,6 +96,16 @@ namespace MmdStudio.Editor
         public static void Configure(Material material, string albedoPath, string output)
         {
             string stem = Path.GetDirectoryName(albedoPath).Replace('\\', '/') + "/" + Regex.Match(Path.GetFileName(albedoPath), @"Tex_\d{4}").Value;
+            if (stem.EndsWith("Tex_0033"))
+            {
+                // Luminous panels retain their painted gradient without receiving the nearby fixture lights twice.
+                material.shader = Shader.Find("Universal Render Pipeline/Unlit");
+                material.shaderKeywords = new string[0];
+                material.SetColor("_BaseColor", new Color(1.35f, 1.25f, 1.15f));
+                material.SetFloat("_Cull", 0);
+                material.SetShaderPassEnabled("ShadowCaster", false);
+                return;
+            }
             var normal = DataMap(stem + "_Normal.png", true);
             if (normal)
             {
@@ -86,9 +121,12 @@ namespace MmdStudio.Editor
                 material.EnableKeyword("_METALLICSPECGLOSSMAP");
             }
             if (stem.EndsWith("Tex_0014")) material.SetTexture("_BaseMap", WindowAlbedo(albedoPath, output));
+            if (stem.EndsWith("Tex_0007") || stem.EndsWith("Tex_0009") || stem.EndsWith("Tex_0014") || stem.EndsWith("Tex_0015"))
+                material.SetTexture("_BaseMap", PanelAlbedo(albedoPath, output, stem.EndsWith("Tex_0014") ? (Texture2D)material.GetTexture("_BaseMap") : null));
             if (stem.EndsWith("Tex_0008"))
             {
-                material.SetFloat("_Smoothness", 0.94f);
+                material.SetColor("_BaseColor", new Color(1.12f, 1.06f, 0.91f));
+                material.SetFloat("_Smoothness", 0.76f);
                 material.SetFloat("_SpecularHighlights", 0);
                 material.EnableKeyword("_SPECULARHIGHLIGHTS_OFF");
             }
@@ -110,17 +148,16 @@ namespace MmdStudio.Editor
                 material.renderQueue = (int)RenderQueue.Transparent;
                 material.SetShaderPassEnabled("ShadowCaster", false);
             }
-            if (stem.EndsWith("Tex_0005") || stem.EndsWith("Tex_0033"))
+            if (stem.EndsWith("Tex_0005"))
             {
                 material.EnableKeyword("_EMISSION");
-                material.SetTexture("_EmissionMap", stem.EndsWith("Tex_0005") ? DataMap(stem + "_A.png") : AssetDatabase.LoadAssetAtPath<Texture2D>(albedoPath));
-                material.SetColor("_EmissionColor", stem.EndsWith("Tex_0005") ? new Color(2.2f, 1.6f, 0.9f) : new Color(0.85f, 0.72f, 0.5f));
+                material.SetTexture("_EmissionMap", DataMap(stem + "_A.png"));
+                material.SetColor("_EmissionColor", new Color(2.2f, 1.6f, 0.9f));
                 material.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
             }
-            if (stem.EndsWith("Tex_0033")) material.SetColor("_BaseColor", new Color(0.45f, 0.43f, 0.39f));
-            if (stem.EndsWith("Tex_0009") || stem.EndsWith("Tex_0014") || stem.EndsWith("Tex_0015"))
+            if (stem.EndsWith("Tex_0007") || stem.EndsWith("Tex_0009") || stem.EndsWith("Tex_0014") || stem.EndsWith("Tex_0015"))
             {
-                material.SetColor("_BaseColor", new Color(0.75f, 0.73f, 0.69f));
+                material.SetColor("_BaseColor", new Color(0.75f, 0.78f, 0.82f));
                 material.SetFloat("_Smoothness", 0.35f);
             }
         }
@@ -158,6 +195,7 @@ namespace MmdStudio.Editor
             probe.transform.position = new Vector3(0, 1.5f, 0);
             probe.size = new Vector3(7, 5, 20);
             probe.mode = ReflectionProbeMode.Custom;
+            probe.intensity = 0.45f;
             probe.renderDynamicObjects = true;
             probe.resolution = 256;
             probe.boxProjection = true;
@@ -205,6 +243,10 @@ namespace MmdStudio.Editor
             var path = output + "/InteriorReflection.exr";
             if (!Lightmapping.BakeReflectionProbe(probe, path)) throw new System.InvalidOperationException("Interior reflection bake failed");
             AssetDatabase.ImportAsset(path);
+            // Unity's bake resets this importer; high quality BC6H avoids colored blocks in broad floor reflections.
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            importer.compressionQuality = 100;
+            importer.SaveAndReimport();
             probe.customBakedTexture = AssetDatabase.LoadAssetAtPath<Cubemap>(path);
             if (!probe.customBakedTexture) throw new System.InvalidOperationException("Interior reflection cubemap was not imported");
             var stageRenderer = GameObject.Find("Train carriage").GetComponentInChildren<Renderer>();

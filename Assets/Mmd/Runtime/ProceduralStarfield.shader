@@ -37,8 +37,9 @@ Shader "MmdStudio/Procedural Starfield"
                 float2 uv = float2(atan2(d.z, d.x) / 6.2831853 + 0.5, asin(d.y) / 3.1415927 + 0.5);
                 float cloud = Noise(uv * float2(12, 6)) * 0.6 + Noise(uv * float2(32, 16)) * 0.3 + Noise(uv * float2(80, 40)) * 0.1;
                 float band = exp(-pow((uv.y - 0.5 - 0.12 * sin(uv.x * 12.566)) / 0.2, 2));
-                float3 color = float3(0.002, 0.004, 0.012) + band * pow(cloud, 1.7) * float3(0.025, 0.045, 0.105);
-                color += band * pow(saturate(cloud - 0.45) * 2, 2) * float3(0.065, 0.018, 0.09);
+                float density = 0.25 * pow(saturate((cloud - 0.30) * 2), 3);
+                float3 color = float3(0.002, 0.004, 0.012) + band * density * float3(0.30, 0.50, 1.0);
+                color += band * pow(saturate(cloud - 0.50) * 2, 2) * float3(0.12, 0.025, 0.14);
                 color += Stars(uv, float2(1500, 750), 0, 0.96, 0.5) * float3(0.7, 0.8, 1);
                 color += Stars(uv, float2(600, 300), 117, 0.99, 1.1) * float3(1, 0.9, 0.8);
                 return float4(color, 1);
