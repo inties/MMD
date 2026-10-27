@@ -127,7 +127,8 @@
     "allCapturesComplete": true,
     "allSourcePngDimensionsMatch": true,
     "cameraBeforeAfterMatch": true,
-    "independentVisualReview": "passed: primary reviewed both fixed-camera pairs; stage scale 0.35 improves furniture-to-character proportions while preserving character size, pose, lighting and materials"
+    "independentVisualReview": "passed: GPT Astra directly reviewed both camera comparisons; scale 0.35 has credible character-to-seat and table proportions; missing foot contact shadow is reserved for feature 04",
+    "independentReviewer": "gpt-6-astra"
   },
   "reproduce": {
     "workingDirectory": "C:\\repos\\MmdAuthorResearchRecovery",

@@ -1,0 +1,208 @@
+// Restores the supplied train's PBR maps, window cutout and visible luminaires for URP.
+using System.IO;
+using System.Text.RegularExpressions;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+
+namespace MmdStudio.Editor
+{
+    public static class StageMaterials
+    {
+        static Texture2D DataMap(string path, bool normal = false)
+        {
+            if (!File.Exists(path)) return null;
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            var type = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
+            if (importer.sRGBTexture || importer.textureType != type || (!normal && !importer.isReadable))
+            {
+                importer.textureType = type;
+                importer.sRGBTexture = false;
+                if (!normal) importer.isReadable = true;
+                importer.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+        }
+
+        // URP expects metallic in R and smoothness in A; the source stores them separately.
+        static Texture2D PackedPbr(string stem, string output)
+        {
+            string path = output + "/" + Path.GetFileName(stem) + "-metal-gloss.asset";
+            var packed = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            if (packed) return packed;
+            var metal = DataMap(stem + "_Metalness.png");
+            var gloss = DataMap(stem + "_Gloss.png");
+            if (!metal || !gloss) return null;
+            var pixels = gloss.GetPixels();
+            for (int y = 0; y < gloss.height; y++)
+                for (int x = 0; x < gloss.width; x++)
+                {
+                    int i = y * gloss.width + x;
+                    pixels[i] = new Color(metal.GetPixelBilinear(x / (float)gloss.width, y / (float)gloss.height).r * 0.65f, 0, 0, 0.15f + pixels[i].r * 0.55f);
+                }
+            packed = new Texture2D(gloss.width, gloss.height, TextureFormat.RGBA32, true, true) { name = Path.GetFileName(stem) + " metallic/smoothness" };
+            packed.SetPixels(pixels); packed.Apply();
+            AssetDatabase.CreateAsset(packed, path);
+            return packed;
+        }
+
+        // The supplied A2 mask preserves opaque window frames while opening the gray glass regions.
+        static Texture2D WindowAlbedo(string source, string output)
+        {
+            var path = output + "/WindowAlbedo.asset";
+            var result = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            if (result) return result;
+            var importer = (TextureImporter)AssetImporter.GetAtPath(source);
+            importer.isReadable = true; importer.SaveAndReimport();
+            var original = AssetDatabase.LoadAssetAtPath<Texture2D>(source);
+            var mask = DataMap(Path.ChangeExtension(source, null) + "_A2.png");
+            var pixels = original.GetPixels();
+            for (int y = 0; y < original.height; y++)
+                for (int x = 0; x < original.width; x++)
+                    pixels[y * original.width + x].a *= mask.GetPixelBilinear(x / (float)original.width, y / (float)original.height).r;
+            result = new Texture2D(original.width, original.height, TextureFormat.RGBA32, true, false) { name = "Source window frame and glass mask" };
+            result.SetPixels(pixels); result.Apply();
+            AssetDatabase.CreateAsset(result, path);
+            return result;
+        }
+
+        public static void Configure(Material material, string albedoPath, string output)
+        {
+            string stem = Path.GetDirectoryName(albedoPath).Replace('\\', '/') + "/" + Regex.Match(Path.GetFileName(albedoPath), @"Tex_\d{4}").Value;
+            var normal = DataMap(stem + "_Normal.png", true);
+            if (normal)
+            {
+                material.SetTexture("_BumpMap", normal);
+                material.SetFloat("_BumpScale", 0.65f);
+                material.EnableKeyword("_NORMALMAP");
+            }
+            var packed = PackedPbr(stem, output);
+            if (packed)
+            {
+                material.SetTexture("_MetallicGlossMap", packed);
+                material.SetFloat("_Smoothness", 1);
+                material.EnableKeyword("_METALLICSPECGLOSSMAP");
+            }
+            if (stem.EndsWith("Tex_0014")) material.SetTexture("_BaseMap", WindowAlbedo(albedoPath, output));
+            if (stem.EndsWith("Tex_0008"))
+            {
+                material.SetFloat("_Smoothness", 0.94f);
+                material.SetFloat("_SpecularHighlights", 0);
+                material.EnableKeyword("_SPECULARHIGHLIGHTS_OFF");
+            }
+            if (stem.EndsWith("Tex_0032"))
+            {
+                // This white source material covers the glass panes, not a luminous surface.
+                material.SetFloat("_Surface", 1);
+                material.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+                material.SetFloat("_AlphaClip", 0);
+                material.DisableKeyword("_ALPHATEST_ON");
+                material.SetColor("_BaseColor", new Color(0.55f, 0.65f, 0.8f, 0.006f));
+                material.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+                material.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
+                material.SetFloat("_ZWrite", 0);
+                material.SetFloat("_Smoothness", 0.8f);
+                // Large point-light highlights would obscure the starfield through the panes.
+                material.SetFloat("_SpecularHighlights", 0);
+                material.EnableKeyword("_SPECULARHIGHLIGHTS_OFF");
+                material.renderQueue = (int)RenderQueue.Transparent;
+                material.SetShaderPassEnabled("ShadowCaster", false);
+            }
+            if (stem.EndsWith("Tex_0005") || stem.EndsWith("Tex_0033"))
+            {
+                material.EnableKeyword("_EMISSION");
+                material.SetTexture("_EmissionMap", stem.EndsWith("Tex_0005") ? DataMap(stem + "_A.png") : AssetDatabase.LoadAssetAtPath<Texture2D>(albedoPath));
+                material.SetColor("_EmissionColor", stem.EndsWith("Tex_0005") ? new Color(2.2f, 1.6f, 0.9f) : new Color(0.85f, 0.72f, 0.5f));
+                material.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+            }
+            if (stem.EndsWith("Tex_0033")) material.SetColor("_BaseColor", new Color(0.45f, 0.43f, 0.39f));
+            if (stem.EndsWith("Tex_0009") || stem.EndsWith("Tex_0014") || stem.EndsWith("Tex_0015"))
+            {
+                material.SetColor("_BaseColor", new Color(0.75f, 0.73f, 0.69f));
+                material.SetFloat("_Smoothness", 0.35f);
+            }
+        }
+
+        // A local procedural sky is a declared substitute: the supplied asset has no starfield.
+        public static void ConfigureEnvironment(string output)
+        {
+            var sky = AssetDatabase.LoadAssetAtPath<Material>(output + "/Starfield.mat");
+            if (!sky) { sky = new Material(Shader.Find("MmdStudio/Procedural Starfield")); AssetDatabase.CreateAsset(sky, output + "/Starfield.mat"); }
+            RenderSettings.skybox = sky;
+            var volume = new GameObject("Interior post processing").AddComponent<Volume>();
+            volume.isGlobal = true;
+            var profile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(output + "/InteriorVolume.asset");
+            if (!profile) { profile = ScriptableObject.CreateInstance<VolumeProfile>(); AssetDatabase.CreateAsset(profile, output + "/InteriorVolume.asset"); }
+            if (!profile.TryGet<Bloom>(out var bloom)) { bloom = profile.Add<Bloom>(); AssetDatabase.AddObjectToAsset(bloom, profile); }
+            bloom.active = true; bloom.intensity.Override(0.22f); bloom.threshold.Override(0.8f); bloom.scatter.Override(0.65f);
+            if (!profile.TryGet<Tonemapping>(out var tone)) { tone = profile.Add<Tonemapping>(); AssetDatabase.AddObjectToAsset(tone, profile); }
+            tone.active = true; tone.mode.Override(TonemappingMode.Neutral);
+            if (!profile.TryGet<ScreenSpaceReflection>(out var ssr)) { ssr = profile.Add<ScreenSpaceReflection>(); AssetDatabase.AddObjectToAsset(ssr, profile); }
+            ssr.state.Override(ScreenSpaceReflection.State.Enabled);
+            ssr.algorithm.Override(ScreenSpaceReflection.Algorithm.Approximation);
+            ssr.minSmoothness.Override(0.4f); ssr.fadeSmoothness.Override(0.7f);
+            ssr.edgeFade.Override(0.15f); ssr.thickness.Override(0.12f);
+            ssr.quality.Override(ScreenSpaceReflection.Quality.Custom); ssr.maxStep.Override(96);
+            volume.sharedProfile = profile;
+            EditorUtility.SetDirty(profile);
+            var probe = new GameObject("Interior reflections").AddComponent<ReflectionProbe>();
+            probe.transform.position = new Vector3(0, 1.5f, 0);
+            probe.size = new Vector3(7, 5, 20);
+            probe.mode = ReflectionProbeMode.Custom;
+            probe.renderDynamicObjects = true;
+            probe.resolution = 256;
+            probe.boxProjection = true;
+            probe.cullingMask = ~(1 << 8);
+            foreach (var renderer in GameObject.Find("Train carriage").GetComponentsInChildren<Renderer>())
+            {
+                renderer.reflectionProbeUsage = ReflectionProbeUsage.Simple;
+                renderer.probeAnchor = probe.transform;
+            }
+        }
+
+        // Keep a Deferred renderer only for shader variants; the active camera stays Forward.
+        public static void ConfigureRenderer(UniversalRendererData data, UniversalRenderPipelineAsset pipeline, string output)
+        {
+            var material = AssetDatabase.LoadAssetAtPath<Material>(output + "/ScreenSpaceReflection.mat");
+            if (!material) { material = new Material(Shader.Find("Hidden/Lighting/ScreenSpaceReflection")); AssetDatabase.CreateAsset(material, output + "/ScreenSpaceReflection.mat"); }
+            var feature = data.rendererFeatures.Find(f => f is ScreenSpaceReflectionURP) as ScreenSpaceReflectionURP;
+            if (!feature)
+            {
+                feature = ScriptableObject.CreateInstance<ScreenSpaceReflectionURP>();
+                feature.name = "Carriage floor SSR";
+                AssetDatabase.AddObjectToAsset(feature, data); data.rendererFeatures.Add(feature);
+            }
+            feature.material = material;
+            feature.resolution = ScreenSpaceReflectionURP.Resolution.Full;
+            feature.mipmapsMode = ScreenSpaceReflectionURP.MipmapsMode.Trilinear;
+            var deferred = AssetDatabase.LoadAssetAtPath<UniversalRendererData>(output + "/KeepDeferredVariants.asset");
+            if (!deferred) { deferred = ScriptableObject.CreateInstance<UniversalRendererData>(); AssetDatabase.CreateAsset(deferred, output + "/KeepDeferredVariants.asset"); }
+            deferred.renderingMode = RenderingMode.Deferred;
+            var serialized = new SerializedObject(pipeline);
+            serialized.FindProperty("m_ReflectionProbeBoxProjection").boolValue = true;
+            var renderers = serialized.FindProperty("m_RendererDataList");
+            renderers.arraySize = 2;
+            renderers.GetArrayElementAtIndex(0).objectReferenceValue = data;
+            renderers.GetArrayElementAtIndex(1).objectReferenceValue = deferred;
+            serialized.FindProperty("m_DefaultRendererIndex").intValue = 0;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(data); EditorUtility.SetDirty(feature); EditorUtility.SetDirty(deferred);
+        }
+
+        // The static carriage uses a fixed cubemap, avoiding hidden-player reflection update timing.
+        public static void BakeReflection(string output)
+        {
+            var probe = Object.FindObjectOfType<ReflectionProbe>();
+            var path = output + "/InteriorReflection.exr";
+            if (!Lightmapping.BakeReflectionProbe(probe, path)) throw new System.InvalidOperationException("Interior reflection bake failed");
+            AssetDatabase.ImportAsset(path);
+            probe.customBakedTexture = AssetDatabase.LoadAssetAtPath<Cubemap>(path);
+            if (!probe.customBakedTexture) throw new System.InvalidOperationException("Interior reflection cubemap was not imported");
+            var stageRenderer = GameObject.Find("Train carriage").GetComponentInChildren<Renderer>();
+            var selected = new System.Collections.Generic.List<ReflectionProbeBlendInfo>();
+            stageRenderer.GetClosestReflectionProbes(selected);
+            Debug.Log("INTERIOR PROBE: usage=" + stageRenderer.reflectionProbeUsage + ", selected=" + selected.Count + ", weight=" + (selected.Count > 0 ? selected[0].weight : 0));
+        }
+    }
+}

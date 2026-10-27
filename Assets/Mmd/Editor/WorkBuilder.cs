@@ -171,6 +171,7 @@ namespace MmdStudio.Editor
                     material.SetFloat("_Smoothness", 0.18f);
                     material.SetFloat("_AlphaClip", 1);
                     material.EnableKeyword("_ALPHATEST_ON");
+                    StageMaterials.Configure(material, Asset(m.texture), directory);
                 }
                 var output = directory + "/" + (character ? "character-" : "stage-") + m.name + ".mat";
                 var existing = AssetDatabase.LoadAssetAtPath<Material>(output);
@@ -199,10 +200,16 @@ namespace MmdStudio.Editor
             ConfigureRig(Asset(work.motion), work.motionBones);
             var rendererData = AssetDatabase.LoadAssetAtPath<UniversalRendererData>(output + "/Renderer.asset");
             if (!rendererData) { rendererData = ScriptableObject.CreateInstance<UniversalRendererData>(); AssetDatabase.CreateAsset(rendererData, output + "/Renderer.asset"); }
+            rendererData.postProcessData = AssetDatabase.LoadAssetAtPath<PostProcessData>("Packages/com.unity.render-pipelines.universal/Runtime/Data/PostProcessData.asset");
+            EditorUtility.SetDirty(rendererData);
             var pipeline = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(output + "/Pipeline.asset");
             if (!pipeline) { pipeline = UniversalRenderPipelineAsset.Create(rendererData); AssetDatabase.CreateAsset(pipeline, output + "/Pipeline.asset"); }
             pipeline.msaaSampleCount = 4;
             pipeline.renderScale = 1;
+            pipeline.supportsHDR = true;
+            pipeline.supportsCameraDepthTexture = true;
+            pipeline.supportsCameraOpaqueTexture = true;
+            StageMaterials.ConfigureRenderer(rendererData, pipeline, output);
             pipeline.shadowDistance = 20;
             GraphicsSettings.defaultRenderPipeline = pipeline;
             QualitySettings.renderPipeline = pipeline;
@@ -218,6 +225,7 @@ namespace MmdStudio.Editor
             var character = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(characterPath));
             character.name = "March 7th";
             character.transform.position = work.characterPosition;
+            foreach (var transform in character.GetComponentsInChildren<Transform>()) transform.gameObject.layer = 8;
             BindMaterials(character, characterPath, output, true);
             var clip = AssetDatabase.LoadAllAssetsAtPath(Asset(work.motion)).OfType<AnimationClip>().First(c => !c.name.StartsWith("__preview__"));
             var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(output + "/Motion.controller") ?? AnimatorController.CreateAnimatorControllerAtPath(output + "/Motion.controller");
@@ -243,41 +251,43 @@ namespace MmdStudio.Editor
             camera.nearClipPlane = 0.05f;
             camera.farClipPlane = 120;
             camera.backgroundColor = new Color(0.05f, 0.07f, 0.12f);
-            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.clearFlags = CameraClearFlags.Skybox;
             camera.allowMSAA = true;
-            camera.GetUniversalAdditionalCameraData().renderPostProcessing = false;
+            camera.GetUniversalAdditionalCameraData().renderPostProcessing = true;
+            camera.GetUniversalAdditionalCameraData().requiresDepthTexture = true;
+            camera.GetUniversalAdditionalCameraData().requiresColorTexture = true;
+            StageMaterials.ConfigureEnvironment(output);
             var light = new GameObject("Key light").AddComponent<Light>();
             light.type = LightType.Directional;
             light.transform.rotation = Quaternion.Euler(40, -65, 0);
-            light.intensity = 0.65f;
+            light.intensity = 0.85f;
             light.color = new Color(1, 0.95f, 0.9f);
             light.shadows = LightShadows.Soft;
+            RenderSettings.sun = light;
             RenderSettings.ambientMode = AmbientMode.Trilight;
             RenderSettings.ambientSkyColor = new Color(0.42f, 0.43f, 0.44f);
             RenderSettings.ambientEquatorColor = new Color(0.30f, 0.29f, 0.28f);
             RenderSettings.ambientGroundColor = new Color(0.16f, 0.14f, 0.13f);
-            // Broad lights inside the windows and ceiling retain direction without baked lighting UVs.
-            foreach (float depth in new[] { 0.4f, -3.2f })
+            // Scene-only bounce and ceiling lights leave the toon character under its existing key light.
+            foreach (float yaw in new[] { 120f, 180f })
             {
-                var window = new GameObject("Window light " + depth).AddComponent<Light>();
-                window.type = LightType.Spot;
-                window.transform.position = new Vector3(2.4f, 2.1f, depth);
-                window.transform.LookAt(new Vector3(0, 0.8f, depth - 0.6f));
-                window.color = new Color(0.88f, 0.94f, 1);
-                window.intensity = 2;
-                window.range = 6;
-                window.spotAngle = 125;
-                window.innerSpotAngle = 70;
-                window.shadows = LightShadows.None;
+                var bounce = new GameObject("Interior bounce " + yaw).AddComponent<Light>();
+                bounce.type = LightType.Directional;
+                bounce.transform.rotation = Quaternion.Euler(40, yaw, 0);
+                bounce.color = yaw == 120 ? new Color(0.90f, 0.94f, 1) : new Color(1, 0.95f, 0.88f);
+                bounce.intensity = yaw == 120 ? 0.5f : 0.35f;
+                bounce.cullingMask = ~(1 << 8);
+                bounce.shadows = LightShadows.None;
+            }
+            foreach (float depth in new[] { 0.4f, -5f })
+            {
                 var interior = new GameObject("Ceiling light " + depth).AddComponent<Light>();
-                interior.type = LightType.Spot;
-                interior.transform.position = new Vector3(0, 3.1f, depth);
-                interior.transform.rotation = Quaternion.Euler(90, 0, 0);
-                interior.color = new Color(1, 0.79f, 0.57f);
-                interior.intensity = 2;
-                interior.range = 6;
-                interior.spotAngle = 110;
-                interior.innerSpotAngle = 60;
+                interior.type = LightType.Point;
+                interior.transform.position = new Vector3(0, 2.65f, depth);
+                interior.color = new Color(1, 0.92f, 0.82f);
+                interior.intensity = 10;
+                interior.range = 13;
+                interior.cullingMask = ~(1 << 8);
                 interior.shadows = LightShadows.None;
             }
             var player = new GameObject("Work playback").AddComponent<WorkPlayback>();
@@ -288,6 +298,8 @@ namespace MmdStudio.Editor
             player.height = work.height;
             player.fps = work.fps;
             player.outputDirectory = Path.Combine(repository, "build", work.id, "capture");
+            EditorSceneManager.SaveScene(scene, output + "/Work.unity");
+            StageMaterials.BakeReflection(output);
             EditorSceneManager.SaveScene(scene, output + "/Work.unity");
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(output + "/Work.unity", true) };
             AssetDatabase.SaveAssets();

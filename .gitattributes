@@ -1,0 +1,3 @@
+# Preserve Unity-generated and pinned upstream whitespace without weakening checks on project code.
+*.meta whitespace=-blank-at-eol,-blank-at-eof
+Assets/Mmd/ThirdParty/UnitySSReflectionURP/** whitespace=-blank-at-eol,-blank-at-eof

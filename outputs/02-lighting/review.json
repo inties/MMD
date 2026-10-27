@@ -1,53 +1,132 @@
 {
   "feature": "02-scene-lighting",
+  "reviewDate": "2026-10-27",
+  "overall": "passed",
+  "independentReviewer": "gpt-6-astra",
+  "acceptedCaptureSet": "ssr10-filtered",
   "baselineCommit": "a358f64d244d10362717412d6a8aeef01ca46053",
-  "baselineImages": "../01-scale/after-full.png and after-face.png, copied byte for byte",
-  "lightingBefore": {
-    "directional": {
-      "rotation": [
-        35,
-        -30,
-        0
+  "implementationBaseCommit": "2e7b4ee6c547fa47e36629c08f121d9091be7df8",
+  "supersedes": {
+    "commit": "2e7b4ee6c547fa47e36629c08f121d9091be7df8",
+    "status": "Rejected by user",
+    "reason": "Carriage was too dark; opaque gray glass, missing PBR maps and no visible emissive fixtures did not match the provided game reference."
+  },
+  "visualReference": {
+    "file": "reference.png",
+    "source": "Game screenshot supplied by user",
+    "boundary": "The screenshot looks toward the other end of the carriage; compare lighting/material behavior rather than scene layout."
+  },
+  "sourceFacts": {
+    "provided": "PMX, Readme and texture maps; no original Unity/Blender lights or original game material parameters supplied",
+    "starfield": "No original starfield texture found; deterministic project-made ProceduralStarfield.shader supplies dark blue/purple clouds and two star scales. This is a declared substitute, not original game sky data.",
+    "glass": "Source material 35/Tex_0032 was identified as glass by mesh geometry; Tex_0014_A2 preserves the surrounding opaque frame."
+  },
+  "useBoundary": "Local inspection only. Supplied third-party assets, the game screenshot and derived captures do not imply permission for upload, public use or redistribution.",
+  "sourceVersions": {
+    "Unity": "2022.3.62f3",
+    "URP": "14.0.12",
+    "SSR": {
+      "repository": "https://github.com/jiaozi158/UnitySSReflectionURP",
+      "commit": "555d94651b8ec61f8795ed5018301989dfef315f",
+      "license": "MIT",
+      "requirements": "Unity2022.2+, URP14+, Forward with an additional unused Deferred renderer preserving variants",
+      "mode": "Approximation, deterministic, no temporal accumulation",
+      "localPatches": [
+        "Receive/composite only on upward surfaces within 0.035m of floor y=0",
+        "Composite reflection strength multiplied by0.85",
+        "Skip Reflection cameras so fixed reflection probes remain a non-SSR fallback",
+        "Use minimum mip LOD 2.5 when compositing non-accumulating SSR to spatially filter static grain independently of the probe material smoothness"
+      ]
+    },
+    "characterBaseline": {
+      "repository": "https://github.com/ColinLeung-NiloCat/UnityURPToonLitShaderExample",
+      "revision": "fbe276e0df1d1f9379e13581c20b6a080a1a6977",
+      "archiveSha256": "ab974caf14c37975195e4d52534361fbda30ddb20a4d7a33a8bc71b81b137ecc",
+      "localChanges": [
+        "Explicit LODCrossFade.hlsl include for URP 14 player shader variants"
+      ]
+    },
+    "renderSourceSha256": {
+      "Assets/Mmd/Editor/StageMaterials.cs": "58fb4c1b2e6e3c610fedd54fb46005debffaad5bad68024babbafe1e2cdc5a4d",
+      "Assets/Mmd/Editor/WorkBuilder.cs": "5cc0fb04a857da2f16cef3175a948b996047685761cdb44fc459416fa45b1547",
+      "Assets/Mmd/Runtime/WorkPlayback.cs": "708c51eddc28ccf8428f8dd7d8966d727a43a7ef23eca8b82e2848c41f51a1d4",
+      "Assets/Mmd/Runtime/ProceduralStarfield.shader": "762dc7b0e7feeaa7bbbf4cbf8b4093caaa4e782485bd8540ebf998866c2784a6",
+      "Assets/Mmd/ThirdParty/UnitySSReflectionURP/ScreenSpaceReflection.shader": "91bcc23a9711ef20db997844c32036c7e1d93724fcba16844234588b011ee495",
+      "Assets/Mmd/ThirdParty/UnitySSReflectionURP/ScreenSpaceReflection.hlsl": "5e8e7b450a20d0caeb90bf1b0fd4bc185d1fe877234af9443fc6d7ab5c0279cf",
+      "Assets/Mmd/ThirdParty/UnitySSReflectionURP/ScreenSpaceReflectionURP.cs": "fe751052cd4881f899843f6996d73395f9fbaf85f4ba99b6331fa07df9c44425",
+      "Assets/Mmd/ThirdParty/UnitySSReflectionURP/source.json": "305b5bcd017a27f034ee525801d1e4e8d57deae63bd3daa5c08e8a83efcdd007"
+    }
+  },
+  "materials": {
+    "pbrConversion": {
+      "normalScale": 0.65,
+      "metallicR": "source Metalness.r * 0.65",
+      "smoothnessA": "0.15 + source Gloss.r * 0.55",
+      "dataTextureColorSpace": "Linear; normal textures imported as NormalMap",
+      "boundary": "URP reconstruction with project-authored response and lighting; not claimed to recover original game material parameters."
+    },
+    "floor": {
+      "source": "Tex_0008",
+      "smoothness": 0.94,
+      "directSpecularHighlights": false
+    },
+    "glass": {
+      "source": "Tex_0032",
+      "surface": "Transparent",
+      "baseColor": [
+        0.55,
+        0.65,
+        0.8,
+        0.006
       ],
-      "intensity": 0.85,
-      "color": [
-        1,
-        0.95,
+      "smoothness": 0.8,
+      "directSpecularHighlights": false,
+      "castsShadow": false
+    },
+    "windowFrames": {
+      "source": "Tex_0014",
+      "cutoutMask": "Tex_0014_A2.png",
+      "opaqueFramePreserved": true
+    },
+    "wallFixtures": {
+      "source": "Tex_0005",
+      "emissionMask": "Tex_0005_A.png",
+      "emissionColor": [
+        2.2,
+        1.6,
         0.9
       ]
     },
-    "ambientSky": [
-      0.62,
-      0.68,
-      0.8
-    ],
-    "ambientEquator": [
-      0.42,
-      0.44,
-      0.5
-    ],
-    "ambientGround": [
-      0.28,
-      0.24,
-      0.24
-    ]
+    "ceilingFixture": {
+      "source": "Tex_0033",
+      "emissionColor": [
+        0.85,
+        0.72,
+        0.5
+      ],
+      "baseTint": [
+        0.45,
+        0.43,
+        0.39
+      ]
+    }
   },
-  "lightingAfter": {
-    "directional": {
+  "lighting": {
+    "characterKey": {
+      "type": "Directional",
       "rotation": [
         40,
         -65,
         0
       ],
-      "intensity": 0.65,
       "color": [
         1,
         0.95,
         0.9
       ],
-      "shadows": "Soft, unchanged setting"
+      "intensity": 0.85,
+      "explicitSun": true
     },
-    "ambientMode": "Trilight",
     "ambientSky": [
       0.42,
       0.43,
@@ -63,239 +142,328 @@
       0.14,
       0.13
     ],
-    "localLights": [
+    "sceneBounce": [
       {
-        "name": "Window light 0.4",
-        "type": "Spot",
-        "position": [
-          2.4,
-          2.1,
-          0.4
-        ],
-        "target": [
-          0,
-          0.8,
-          -0.2
+        "rotation": [
+          40,
+          120,
+          0
         ],
         "color": [
-          0.88,
+          0.9,
           0.94,
           1
         ],
-        "intensity": 2,
-        "range": 6,
-        "outerAngle": 125,
-        "innerAngle": 70,
-        "shadows": "None"
+        "intensity": 0.5
       },
       {
-        "name": "Ceiling light 0.4",
-        "type": "Spot",
-        "position": [
-          0,
-          3.1,
-          0.4
-        ],
         "rotation": [
-          90,
-          0,
+          40,
+          180,
           0
         ],
         "color": [
           1,
-          0.79,
-          0.57
+          0.95,
+          0.88
         ],
-        "intensity": 2,
-        "range": 6,
-        "outerAngle": 110,
-        "innerAngle": 60,
-        "shadows": "None"
-      },
-      {
-        "name": "Window light -3.2",
-        "type": "Spot",
-        "position": [
-          2.4,
-          2.1,
-          -3.2
-        ],
-        "target": [
-          0,
-          0.8,
-          -3.8
-        ],
-        "color": [
-          0.88,
-          0.94,
-          1
-        ],
-        "intensity": 2,
-        "range": 6,
-        "outerAngle": 125,
-        "innerAngle": 70,
-        "shadows": "None"
-      },
-      {
-        "name": "Ceiling light -3.2",
-        "type": "Spot",
-        "position": [
-          0,
-          3.1,
-          -3.2
-        ],
-        "rotation": [
-          90,
-          0,
-          0
-        ],
-        "color": [
-          1,
-          0.79,
-          0.57
-        ],
-        "intensity": 2,
-        "range": 6,
-        "outerAngle": 110,
-        "innerAngle": 60,
-        "shadows": "None"
+        "intensity": 0.35
       }
-    ]
+    ],
+    "ceilingPoints": {
+      "positions": [
+        [
+          0,
+          2.65,
+          0.4
+        ],
+        [
+          0,
+          2.65,
+          -5
+        ]
+      ],
+      "color": [
+        1,
+        0.92,
+        0.82
+      ],
+      "intensity": 10,
+      "range": 13
+    },
+    "sceneLightMask": "Exclude character layer 8; other layers unchanged"
   },
-  "preserved": {
-    "stageScale": 0.35,
+  "postProcessing": {
+    "HDR": true,
+    "globalVolume": true,
+    "singleCameraRequestVolumeUpdate": "VolumeManager.instance.Update explicitly called before capture",
+    "bloomIntensity": 0.2199999988079071,
+    "bloomThreshold": 0.8,
+    "bloomScatter": 0.65,
+    "toneMapping": "Neutral",
+    "captureTarget": "R16G16B16A16_SFloat",
+    "captureTargetColorSpace": "Linear HDR, half float; Bloom and tonemapping precede sRGB encoding",
+    "pngReadbackSrgb": true,
+    "pngEncoding": "ARGB32 sRGB Blit/readback, saved as RGB24 PNG"
+  },
+  "reflection": {
+    "probe": {
+      "mode": "Custom",
+      "position": [
+        0,
+        1.5,
+        0
+      ],
+      "size": [
+        7,
+        5,
+        20
+      ],
+      "resolution": 256,
+      "renderDynamicObjects": true,
+      "boxProjection": true,
+      "pipelineBoxProjection": true,
+      "characterExcludedLayer": 8,
+      "carriageUsage": "Simple, explicitly anchored to this probe",
+      "selectedCount": 1,
+      "selectedWeight": 1,
+      "bake": "Lightmapping.BakeReflectionProbe, assigned to customBakedTexture",
+      "cubemapContains": "Interior carriage geometry and luminaires, not only sky; visually inspected during implementation",
+      "file": "Assets/LocalOnly/march7th-train/generated/InteriorReflection.exr",
+      "sha256": "d9d795550f2892cc0a56aa389341d322b2e0b4ed84e0fc45de0c88c5ae8dba5d"
+    },
+    "SSR": {
+      "algorithm": "Approximation",
+      "resolution": "Full",
+      "mipmaps": "Trilinear",
+      "quality": "Custom",
+      "maxSteps": 96,
+      "minSmoothness": 0.4,
+      "fadeSmoothness": 0.7,
+      "edgeFade": 0.15,
+      "thickness": 0.12,
+      "compositeStrength": 0.85,
+      "MinCompositeMip": 2.5,
+      "temporalAccumulation": false,
+      "warmupRenderRequests": 2,
+      "receiver": "Upward floor surfaces within 0.035 m of world y=0",
+      "offSwitch": "--ssr-off disables SSR only; Custom probe remains"
+    },
+    "visualContribution": "The layered ceiling-fixture reflection is mainly supplied by the Custom interior probe. SSR supplies local reflection shape, edge and light differences; the on/off originals document that contribution.",
+    "limits": "Screen-space coverage remains view dependent. Minimum composite mip 2.5 spatially smooths the SSR signal by several pixels while preserving the clearer probe material."
+  },
+  "captureSetup": {
     "sourceFrame": 1156,
     "sourceFps": 30,
-    "characterPosition": [
-      0,
-      0.05,
-      0
-    ],
-    "characterShaderAndMaterials": "unchanged",
-    "characterAndFaceDedicatedShadows": "not added",
-    "physicsCacheSha256": "c8a62f65170ef5df1e51b35019fdc8c347fb49193e681e8e463e464f57870dc9"
+    "pose": "Frozen final source frame, natural lowered arms",
+    "width": 2560,
+    "height": 1440,
+    "stageScale": 0.3499999940395355,
+    "physicsEnabled": true,
+    "physicsBones": 223,
+    "characterShader": "NiloToon Lite retained as the feature 03 baseline",
+    "dedicatedCharacterAndFaceShadows": "Reserved for features 04 and 05"
+  },
+  "cameras": {
+    "full": {
+      "position": [
+        0.0,
+        1.100000023841858,
+        3.299999952316284
+      ],
+      "eulerAngles": [
+        3.4682300090789795,
+        180.0,
+        0.0
+      ],
+      "fieldOfView": 38.0
+    },
+    "face": {
+      "position": [
+        0.2800000011920929,
+        1.4900000095367432,
+        0.44999998807907104
+      ],
+      "eulerAngles": [
+        0.0,
+        180.0,
+        0.0
+      ],
+      "fieldOfView": 38.0
+    },
+    "scene": {
+      "position": [
+        0.0,
+        1.25,
+        -3.299999952316284
+      ],
+      "eulerAngles": [
+        352.6319580078125,
+        0.0,
+        0.0
+      ],
+      "fieldOfView": 38.0
+    },
+    "ssr": {
+      "position": [
+        0.0,
+        1.5,
+        6.0
+      ],
+      "eulerAngles": [
+        15.000001907348633,
+        180.0,
+        5.268403985639325e-14
+      ],
+      "fieldOfView": 80.0
+    }
   },
   "captures": {
-    "before-full": {
-      "startFrame": 1156,
-      "width": 2560,
-      "height": 1440,
-      "stageScale": 0.3499999940395355,
-      "cameraPosition": {
-        "x": 0.0,
-        "y": 1.100000023841858,
-        "z": 3.299999952316284
-      },
-      "cameraEulerAngles": {
-        "x": 3.4682300090789795,
-        "y": 180.0,
-        "z": 0.0
-      },
-      "cameraFieldOfView": 38.0,
-      "physicsEnabled": true,
-      "physicsBones": 223
+    "full": {
+      "file": "after-full.png",
+      "source": "tmp/lighting/ssr10-filtered-full/000000.png",
+      "camera": "full",
+      "complete": true,
+      "ssrEnabled": true,
+      "cameraCallbacks": 3
     },
-    "after-full": {
-      "startFrame": 1156,
-      "width": 2560,
-      "height": 1440,
-      "stageScale": 0.3499999940395355,
-      "cameraPosition": {
-        "x": 0.0,
-        "y": 1.100000023841858,
-        "z": 3.299999952316284
-      },
-      "cameraEulerAngles": {
-        "x": 3.4682300090789795,
-        "y": 180.0,
-        "z": 0.0
-      },
-      "cameraFieldOfView": 38.0,
-      "physicsEnabled": true,
-      "physicsBones": 223
+    "face": {
+      "file": "after-face.png",
+      "source": "tmp/lighting/ssr10-filtered-face/000000.png",
+      "camera": "face",
+      "complete": true,
+      "ssrEnabled": true,
+      "cameraCallbacks": 3
+    },
+    "scene": {
+      "file": "scene-diagnostic.png",
+      "source": "tmp/lighting/ssr10-filtered-scene/000000.png",
+      "camera": "scene",
+      "complete": true,
+      "ssrEnabled": true,
+      "cameraCallbacks": 3
+    },
+    "full-off": {
+      "file": "full-ssr-off.png",
+      "source": "tmp/lighting/ssr10-filtered-full-off/000000.png",
+      "camera": "full",
+      "complete": true,
+      "ssrEnabled": false,
+      "cameraCallbacks": 3
+    },
+    "ssr": {
+      "file": "ssr-on.png",
+      "source": "tmp/lighting/ssr10-filtered-ssr/000000.png",
+      "camera": "ssr",
+      "complete": true,
+      "ssrEnabled": true,
+      "cameraCallbacks": 3
+    },
+    "ssr-off": {
+      "file": "ssr-off.png",
+      "source": "tmp/lighting/ssr10-filtered-ssr-off/000000.png",
+      "camera": "ssr",
+      "complete": true,
+      "ssrEnabled": false,
+      "cameraCallbacks": 3
+    },
+    "before-full": {
+      "file": "before-full.png",
+      "source": "outputs/01-scale/after-full.png",
+      "camera": "full",
+      "baseline": "01 accepted after image"
     },
     "before-face": {
-      "startFrame": 1156,
-      "width": 2560,
-      "height": 1440,
-      "stageScale": 0.3499999940395355,
-      "cameraPosition": {
-        "x": 0.2800000011920929,
-        "y": 1.4900000095367432,
-        "z": 0.44999998807907104
-      },
-      "cameraEulerAngles": {
-        "x": 0.0,
-        "y": 180.0,
-        "z": 0.0
-      },
-      "cameraFieldOfView": 38.0,
-      "physicsEnabled": true,
-      "physicsBones": 223
-    },
-    "after-face": {
-      "startFrame": 1156,
-      "width": 2560,
-      "height": 1440,
-      "stageScale": 0.3499999940395355,
-      "cameraPosition": {
-        "x": 0.2800000011920929,
-        "y": 1.4900000095367432,
-        "z": 0.44999998807907104
-      },
-      "cameraEulerAngles": {
-        "x": 0.0,
-        "y": 180.0,
-        "z": 0.0
-      },
-      "cameraFieldOfView": 38.0,
-      "physicsEnabled": true,
-      "physicsBones": 223
+      "file": "before-face.png",
+      "source": "outputs/01-scale/after-face.png",
+      "camera": "face",
+      "baseline": "01 accepted after image"
     }
   },
   "png": {
-    "before-full.png": {
+    "after-face.png": {
       "width": 2560,
       "height": 1440,
-      "sha256": "9dbe1a06a3acbb85c2d8f20d250e8f9e5f59ff5bf84a38bda2772eb607d106c3"
+      "sha256": "6bc7f190722ee7b8b1f64c75453ab8b496af5513830e529c9a4f7982ce02b973"
     },
     "after-full.png": {
       "width": 2560,
       "height": 1440,
-      "sha256": "d606f961b6804105ddedce0795b9f5b5a239662e58195fe4164c3879d88902be"
+      "sha256": "e33ded42fe2b58227bf9610346d0bf9784b2ab0c38a07c018c4dcefad1c0de89"
     },
     "before-face.png": {
       "width": 2560,
       "height": 1440,
       "sha256": "988d1d1a99950c6d3c5e7a592af11e6620e2d42077f5f67cab129acc8450fcba"
     },
-    "after-face.png": {
+    "before-full.png": {
       "width": 2560,
       "height": 1440,
-      "sha256": "9909d467cf0863d26e345ef742aa6df8bdf95024a8d387cb2c0ff12e9a178385"
+      "sha256": "9dbe1a06a3acbb85c2d8f20d250e8f9e5f59ff5bf84a38bda2772eb607d106c3"
     },
     "comparison.png": {
       "width": 2560,
       "height": 1512,
-      "sha256": "bade89858da93e8f221a03dee0c9989a7596ddf874372414c9dd3cb19c47edd7"
+      "sha256": "9c3c05a9dbb2f65fb5af5647e61572829b3be16feeb92d2f12a3fb47c439db9d"
+    },
+    "full-ssr-off.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "6936f6f4b9eb3812c3d2a098b64cc5d0eceda97377736328767028e3b60272f6"
+    },
+    "reference.png": {
+      "width": 763,
+      "height": 421,
+      "sha256": "d1979e5da2b7ac075308cb569b149b95f04936992fd043f7398f14d91531453d"
+    },
+    "scene-diagnostic.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "b582b7849b3308d9324a77a2f99ad0135a6101c6b32a685190c5f20aae88670c"
+    },
+    "ssr-comparison.png": {
+      "width": 2560,
+      "height": 756,
+      "sha256": "c0e6681e9524dc130da943216ca9eb919d8e9e69ab9e20f8e0d2e4bd73c6b155"
+    },
+    "ssr-off.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "c4a763b34558ed5e1c5932321430c732ba9d0d74f99bb7e438de3e9c61c5cc0e"
+    },
+    "ssr-on.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "5b8a1ac5882a5f0cf6b48ad6ad014de30b4b9ca685873a03a67701b014e481df"
     }
   },
   "verification": {
+    "overall": "passed",
+    "independentReviewer": "gpt-6-astra",
+    "acceptedCaptureSet": "ssr10-filtered",
+    "independentVisualReview": "Astra reviewed the six ssr10-filtered originals and accepted feature 02: readable reflection structure, reduced SSR grain without new horizontal bands, clean glass, and preserved scene/character exposure.",
     "unityBuildReturnCode": 0,
     "compilerOrShaderErrors": false,
-    "captureComplete": true,
+    "allCapturesComplete": true,
     "sourceImages2560x1440": true,
-    "camerasAndPoseMatchBaseline": true,
-    "beforeImagesMatchPreviousAfter": true,
-    "independentVisualReview": "passed: primary reviewed both final camera images; neutral ambient, cooler window light and warmer interior light add furniture and floor depth while retaining pink hair and warm skin"
+    "sourceFrame1156": true,
+    "acceptedPngCopiesByteIdentical": true,
+    "beforeImagesMatch01After": true,
+    "camerasMatch01Baseline": true,
+    "buildEvidence": "tmp/lighting/ssr10-filtered-build.log: INTERIOR PROBE usage=Simple, selected=1, weight=1; process exit code 0",
+    "contactSheets": "comparison.png and ssr-comparison.png contain labeled half-size previews only; use the original PNGs for pixel inspection"
   },
   "reproduce": {
     "workingDirectory": "C:\\repos\\MmdAuthorResearchRecovery",
-    "build": "& ./tools/run_unity.ps1 -Work 'UnityProject/works/march7th-train/work.json' -Log 'tmp/lighting/reproduce-build.log'",
-    "note": "Wait for the Unity process to finish successfully before capture; use fresh output directories and launch captures hidden when unattended.",
+    "build": "& ./tools/run_unity.ps1 -Work 'UnityProject/works/march7th-train/work.json' -Log 'tmp/lighting/reproduce-02-build.log'",
+    "note": "Wait for the Unity build process to exit successfully. Use fresh output directories; launch capture processes with Start-Process -WindowStyle Hidden when unattended. The commands reproduce the accepted source state, not the rejected 2e7b4ee output.",
     "capture": {
-      "full": "& ./build/march7th-train/player/MmdWork.exe --capture --frames 1 --start-frame 1156 --width 2560 --height 1440 --stage-scale 0.35 --output ./tmp/lighting/reproduce-full -screen-width 960 -screen-height 540 -screen-fullscreen 0 -force-d3d11 -logFile ./tmp/lighting/reproduce-full.log",
-      "face": "& ./build/march7th-train/player/MmdWork.exe --capture --frames 1 --start-frame 1156 --width 2560 --height 1440 --stage-scale 0.35 --face-camera --output ./tmp/lighting/reproduce-face -screen-width 960 -screen-height 540 -screen-fullscreen 0 -force-d3d11 -logFile ./tmp/lighting/reproduce-face.log"
+      "full": "& ./build/march7th-train/player/MmdWork.exe --capture --frames 1 --start-frame 1156 --width 2560 --height 1440 --stage-scale 0.35 --output ./tmp/lighting/reproduce-02-full -screen-width 960 -screen-height 540 -screen-fullscreen 0 -force-d3d11 -logFile ./tmp/lighting/reproduce-02-full.log",
+      "face": "& ./build/march7th-train/player/MmdWork.exe --capture --frames 1 --start-frame 1156 --width 2560 --height 1440 --stage-scale 0.35 --face-camera --output ./tmp/lighting/reproduce-02-face -screen-width 960 -screen-height 540 -screen-fullscreen 0 -force-d3d11 -logFile ./tmp/lighting/reproduce-02-face.log",
+      "scene": "& ./build/march7th-train/player/MmdWork.exe --capture --frames 1 --start-frame 1156 --width 2560 --height 1440 --stage-scale 0.35 --scene-camera --output ./tmp/lighting/reproduce-02-scene -screen-width 960 -screen-height 540 -screen-fullscreen 0 -force-d3d11 -logFile ./tmp/lighting/reproduce-02-scene.log",
+      "full-off": "& ./build/march7th-train/player/MmdWork.exe --capture --frames 1 --start-frame 1156 --width 2560 --height 1440 --stage-scale 0.35 --ssr-off --output ./tmp/lighting/reproduce-02-full-off -screen-width 960 -screen-height 540 -screen-fullscreen 0 -force-d3d11 -logFile ./tmp/lighting/reproduce-02-full-off.log",
+      "ssr": "& ./build/march7th-train/player/MmdWork.exe --capture --frames 1 --start-frame 1156 --width 2560 --height 1440 --stage-scale 0.35 --ssr-camera --output ./tmp/lighting/reproduce-02-ssr -screen-width 960 -screen-height 540 -screen-fullscreen 0 -force-d3d11 -logFile ./tmp/lighting/reproduce-02-ssr.log",
+      "ssr-off": "& ./build/march7th-train/player/MmdWork.exe --capture --frames 1 --start-frame 1156 --width 2560 --height 1440 --stage-scale 0.35 --ssr-camera --ssr-off --output ./tmp/lighting/reproduce-02-ssr-off -screen-width 960 -screen-height 540 -screen-fullscreen 0 -force-d3d11 -logFile ./tmp/lighting/reproduce-02-ssr-off.log"
     }
   }
 }

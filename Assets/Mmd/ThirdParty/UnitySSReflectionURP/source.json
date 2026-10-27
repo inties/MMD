@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/jiaozi158/UnitySSReflectionURP",
+  "commit": "555d94651b8ec61f8795ed5018301989dfef315f",
+  "license": "MIT",
+  "requirements": "Unity2022.2+, URP14+, Forward with an additional unused Deferred renderer preserving variants",
+  "mode": "Approximation, deterministic, no temporal accumulation",
+  "localPatches": [
+    "Receive/composite only on upward surfaces within 0.035m of floor y=0",
+    "Composite reflection strength multiplied by0.85",
+    "Skip Reflection cameras so fixed reflection probes remain a non-SSR fallback",
+    "Use minimum mip LOD 2.5 when compositing non-accumulating SSR to spatially filter static grain independently of the probe material smoothness"
+  ]
+}
