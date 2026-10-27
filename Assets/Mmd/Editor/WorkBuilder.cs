@@ -201,6 +201,10 @@ namespace MmdStudio.Editor
             pipeline.supportsHDR = true;
             pipeline.supportsCameraDepthTexture = true;
             pipeline.supportsCameraOpaqueTexture = true;
+            var pipelineSettings = new SerializedObject(pipeline);
+            pipelineSettings.FindProperty("m_SupportsLightLayers").boolValue = true;
+            pipelineSettings.FindProperty("m_SoftShadowsSupported").boolValue = true;
+            pipelineSettings.ApplyModifiedPropertiesWithoutUndo();
             StageMaterials.ConfigureRenderer(rendererData, pipeline, output);
             StarRailMaterials.ConfigureRenderer(rendererData);
             pipeline.shadowDistance = 20;
@@ -219,6 +223,7 @@ namespace MmdStudio.Editor
             character.name = "March 7th";
             character.transform.position = work.characterPosition;
             foreach (var transform in character.GetComponentsInChildren<Transform>()) transform.gameObject.layer = 8;
+            StarRailMaterials.PrepareGeometry(character, output);
             BindMaterials(character, characterPath, output, true);
             var clip = AssetDatabase.LoadAllAssetsAtPath(Asset(work.motion)).OfType<AnimationClip>().First(c => !c.name.StartsWith("__preview__"));
             var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(output + "/Motion.controller") ?? AnimatorController.CreateAnimatorControllerAtPath(output + "/Motion.controller");
@@ -253,10 +258,15 @@ namespace MmdStudio.Editor
             StageMaterials.ConfigureEnvironment(output);
             var light = new GameObject("Key light").AddComponent<Light>();
             light.type = LightType.Directional;
-            light.transform.rotation = Quaternion.Euler(40, -65, 0);
-            light.intensity = 0.85f;
-            light.color = new Color(1, 0.95f, 0.9f);
+            light.transform.rotation = Quaternion.Euler(25, -150, 0);
+            light.intensity = 1;
+            light.color = Color.white;
             light.shadows = LightShadows.Soft;
+            // The roof must not put the stylized character key light into permanent shadow.
+            var keyData = light.GetUniversalAdditionalLightData();
+            keyData.renderingLayers = 3;
+            keyData.customShadowLayers = true;
+            keyData.shadowRenderingLayers = 2;
             RenderSettings.sun = light;
             RenderSettings.ambientMode = AmbientMode.Trilight;
             RenderSettings.ambientSkyColor = new Color(0.42f, 0.43f, 0.44f);
