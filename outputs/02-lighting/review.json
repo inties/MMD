@@ -1,0 +1,301 @@
+{
+  "feature": "02-scene-lighting",
+  "baselineCommit": "a358f64d244d10362717412d6a8aeef01ca46053",
+  "baselineImages": "../01-scale/after-full.png and after-face.png, copied byte for byte",
+  "lightingBefore": {
+    "directional": {
+      "rotation": [
+        35,
+        -30,
+        0
+      ],
+      "intensity": 0.85,
+      "color": [
+        1,
+        0.95,
+        0.9
+      ]
+    },
+    "ambientSky": [
+      0.62,
+      0.68,
+      0.8
+    ],
+    "ambientEquator": [
+      0.42,
+      0.44,
+      0.5
+    ],
+    "ambientGround": [
+      0.28,
+      0.24,
+      0.24
+    ]
+  },
+  "lightingAfter": {
+    "directional": {
+      "rotation": [
+        40,
+        -65,
+        0
+      ],
+      "intensity": 0.65,
+      "color": [
+        1,
+        0.95,
+        0.9
+      ],
+      "shadows": "Soft, unchanged setting"
+    },
+    "ambientMode": "Trilight",
+    "ambientSky": [
+      0.42,
+      0.43,
+      0.44
+    ],
+    "ambientEquator": [
+      0.3,
+      0.29,
+      0.28
+    ],
+    "ambientGround": [
+      0.16,
+      0.14,
+      0.13
+    ],
+    "localLights": [
+      {
+        "name": "Window light 0.4",
+        "type": "Spot",
+        "position": [
+          2.4,
+          2.1,
+          0.4
+        ],
+        "target": [
+          0,
+          0.8,
+          -0.2
+        ],
+        "color": [
+          0.88,
+          0.94,
+          1
+        ],
+        "intensity": 2,
+        "range": 6,
+        "outerAngle": 125,
+        "innerAngle": 70,
+        "shadows": "None"
+      },
+      {
+        "name": "Ceiling light 0.4",
+        "type": "Spot",
+        "position": [
+          0,
+          3.1,
+          0.4
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "color": [
+          1,
+          0.79,
+          0.57
+        ],
+        "intensity": 2,
+        "range": 6,
+        "outerAngle": 110,
+        "innerAngle": 60,
+        "shadows": "None"
+      },
+      {
+        "name": "Window light -3.2",
+        "type": "Spot",
+        "position": [
+          2.4,
+          2.1,
+          -3.2
+        ],
+        "target": [
+          0,
+          0.8,
+          -3.8
+        ],
+        "color": [
+          0.88,
+          0.94,
+          1
+        ],
+        "intensity": 2,
+        "range": 6,
+        "outerAngle": 125,
+        "innerAngle": 70,
+        "shadows": "None"
+      },
+      {
+        "name": "Ceiling light -3.2",
+        "type": "Spot",
+        "position": [
+          0,
+          3.1,
+          -3.2
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "color": [
+          1,
+          0.79,
+          0.57
+        ],
+        "intensity": 2,
+        "range": 6,
+        "outerAngle": 110,
+        "innerAngle": 60,
+        "shadows": "None"
+      }
+    ]
+  },
+  "preserved": {
+    "stageScale": 0.35,
+    "sourceFrame": 1156,
+    "sourceFps": 30,
+    "characterPosition": [
+      0,
+      0.05,
+      0
+    ],
+    "characterShaderAndMaterials": "unchanged",
+    "characterAndFaceDedicatedShadows": "not added",
+    "physicsCacheSha256": "c8a62f65170ef5df1e51b35019fdc8c347fb49193e681e8e463e464f57870dc9"
+  },
+  "captures": {
+    "before-full": {
+      "startFrame": 1156,
+      "width": 2560,
+      "height": 1440,
+      "stageScale": 0.3499999940395355,
+      "cameraPosition": {
+        "x": 0.0,
+        "y": 1.100000023841858,
+        "z": 3.299999952316284
+      },
+      "cameraEulerAngles": {
+        "x": 3.4682300090789795,
+        "y": 180.0,
+        "z": 0.0
+      },
+      "cameraFieldOfView": 38.0,
+      "physicsEnabled": true,
+      "physicsBones": 223
+    },
+    "after-full": {
+      "startFrame": 1156,
+      "width": 2560,
+      "height": 1440,
+      "stageScale": 0.3499999940395355,
+      "cameraPosition": {
+        "x": 0.0,
+        "y": 1.100000023841858,
+        "z": 3.299999952316284
+      },
+      "cameraEulerAngles": {
+        "x": 3.4682300090789795,
+        "y": 180.0,
+        "z": 0.0
+      },
+      "cameraFieldOfView": 38.0,
+      "physicsEnabled": true,
+      "physicsBones": 223
+    },
+    "before-face": {
+      "startFrame": 1156,
+      "width": 2560,
+      "height": 1440,
+      "stageScale": 0.3499999940395355,
+      "cameraPosition": {
+        "x": 0.2800000011920929,
+        "y": 1.4900000095367432,
+        "z": 0.44999998807907104
+      },
+      "cameraEulerAngles": {
+        "x": 0.0,
+        "y": 180.0,
+        "z": 0.0
+      },
+      "cameraFieldOfView": 38.0,
+      "physicsEnabled": true,
+      "physicsBones": 223
+    },
+    "after-face": {
+      "startFrame": 1156,
+      "width": 2560,
+      "height": 1440,
+      "stageScale": 0.3499999940395355,
+      "cameraPosition": {
+        "x": 0.2800000011920929,
+        "y": 1.4900000095367432,
+        "z": 0.44999998807907104
+      },
+      "cameraEulerAngles": {
+        "x": 0.0,
+        "y": 180.0,
+        "z": 0.0
+      },
+      "cameraFieldOfView": 38.0,
+      "physicsEnabled": true,
+      "physicsBones": 223
+    }
+  },
+  "png": {
+    "before-full.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "9dbe1a06a3acbb85c2d8f20d250e8f9e5f59ff5bf84a38bda2772eb607d106c3"
+    },
+    "after-full.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "d606f961b6804105ddedce0795b9f5b5a239662e58195fe4164c3879d88902be"
+    },
+    "before-face.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "988d1d1a99950c6d3c5e7a592af11e6620e2d42077f5f67cab129acc8450fcba"
+    },
+    "after-face.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "9909d467cf0863d26e345ef742aa6df8bdf95024a8d387cb2c0ff12e9a178385"
+    },
+    "comparison.png": {
+      "width": 2560,
+      "height": 1512,
+      "sha256": "bade89858da93e8f221a03dee0c9989a7596ddf874372414c9dd3cb19c47edd7"
+    }
+  },
+  "verification": {
+    "unityBuildReturnCode": 0,
+    "compilerOrShaderErrors": false,
+    "captureComplete": true,
+    "sourceImages2560x1440": true,
+    "camerasAndPoseMatchBaseline": true,
+    "beforeImagesMatchPreviousAfter": true,
+    "independentVisualReview": "passed: primary reviewed both final camera images; neutral ambient, cooler window light and warmer interior light add furniture and floor depth while retaining pink hair and warm skin"
+  },
+  "reproduce": {
+    "workingDirectory": "C:\\repos\\MmdAuthorResearchRecovery",
+    "build": "& ./tools/run_unity.ps1 -Work 'UnityProject/works/march7th-train/work.json' -Log 'tmp/lighting/reproduce-build.log'",
+    "note": "Wait for the Unity process to finish successfully before capture; use fresh output directories and launch captures hidden when unattended.",
+    "capture": {
+      "full": "& ./build/march7th-train/player/MmdWork.exe --capture --frames 1 --start-frame 1156 --width 2560 --height 1440 --stage-scale 0.35 --output ./tmp/lighting/reproduce-full -screen-width 960 -screen-height 540 -screen-fullscreen 0 -force-d3d11 -logFile ./tmp/lighting/reproduce-full.log",
+      "face": "& ./build/march7th-train/player/MmdWork.exe --capture --frames 1 --start-frame 1156 --width 2560 --height 1440 --stage-scale 0.35 --face-camera --output ./tmp/lighting/reproduce-face -screen-width 960 -screen-height 540 -screen-fullscreen 0 -force-d3d11 -logFile ./tmp/lighting/reproduce-face.log"
+    }
+  }
+}

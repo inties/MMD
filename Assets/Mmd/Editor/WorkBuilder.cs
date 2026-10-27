@@ -248,14 +248,38 @@ namespace MmdStudio.Editor
             camera.GetUniversalAdditionalCameraData().renderPostProcessing = false;
             var light = new GameObject("Key light").AddComponent<Light>();
             light.type = LightType.Directional;
-            light.transform.rotation = Quaternion.Euler(35, -30, 0);
-            light.intensity = 0.85f;
+            light.transform.rotation = Quaternion.Euler(40, -65, 0);
+            light.intensity = 0.65f;
             light.color = new Color(1, 0.95f, 0.9f);
             light.shadows = LightShadows.Soft;
             RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color(0.62f, 0.68f, 0.8f);
-            RenderSettings.ambientEquatorColor = new Color(0.42f, 0.44f, 0.5f);
-            RenderSettings.ambientGroundColor = new Color(0.28f, 0.24f, 0.24f);
+            RenderSettings.ambientSkyColor = new Color(0.42f, 0.43f, 0.44f);
+            RenderSettings.ambientEquatorColor = new Color(0.30f, 0.29f, 0.28f);
+            RenderSettings.ambientGroundColor = new Color(0.16f, 0.14f, 0.13f);
+            // Broad lights inside the windows and ceiling retain direction without baked lighting UVs.
+            foreach (float depth in new[] { 0.4f, -3.2f })
+            {
+                var window = new GameObject("Window light " + depth).AddComponent<Light>();
+                window.type = LightType.Spot;
+                window.transform.position = new Vector3(2.4f, 2.1f, depth);
+                window.transform.LookAt(new Vector3(0, 0.8f, depth - 0.6f));
+                window.color = new Color(0.88f, 0.94f, 1);
+                window.intensity = 2;
+                window.range = 6;
+                window.spotAngle = 125;
+                window.innerSpotAngle = 70;
+                window.shadows = LightShadows.None;
+                var interior = new GameObject("Ceiling light " + depth).AddComponent<Light>();
+                interior.type = LightType.Spot;
+                interior.transform.position = new Vector3(0, 3.1f, depth);
+                interior.transform.rotation = Quaternion.Euler(90, 0, 0);
+                interior.color = new Color(1, 0.79f, 0.57f);
+                interior.intensity = 2;
+                interior.range = 6;
+                interior.spotAngle = 110;
+                interior.innerSpotAngle = 60;
+                interior.shadows = LightShadows.None;
+            }
             var player = new GameObject("Work playback").AddComponent<WorkPlayback>();
             player.animator = animator;
             player.clip = clip;
