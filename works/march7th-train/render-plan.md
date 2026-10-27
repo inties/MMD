@@ -12,3 +12,10 @@
 每个阶段先保存实际 Game 对比图，再由 GPT-6 Astra 子智能体按该阶段范围检验。根据检验修正后提交，不能把后续阶段的未完成工作作为本阶段已解决的成果。
 
 长期保留的效果图和检验记录位于 `outputs/march7th-train/render-milestones/`。原始模型、动作与派生受限资产留在本地排除目录，提交中保留制作代码和参数；所有提交仅保存在本地。
+
+## 当前验收状态
+
+- 01 定制后处理：Astra 检验通过，代码 `c85ec9a`；[效果对比与检验](../../outputs/march7th-train/render-milestones/01-post-processing/README.md)。
+- 02 角色材质与阴影：经过修改，Astra 复审通过；[效果对比与两轮检验](../../outputs/march7th-train/render-milestones/02-character/README.md)。
+- 03 车厢照明与材质：待完成。
+- 04 整体收敛与复现：待完成。
