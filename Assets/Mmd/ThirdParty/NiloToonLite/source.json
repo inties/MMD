@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/ColinLeung-NiloCat/UnityURPToonLitShaderExample",
+  "revision": "fbe276e0df1d1f9379e13581c20b6a080a1a6977",
+  "archiveSha256": "ab974caf14c37975195e4d52534361fbda30ddb20a4d7a33a8bc71b81b137ecc",
+  "localChanges": [
+    "Explicit LODCrossFade.hlsl include for URP 14 player shader variants"
+  ]
+}

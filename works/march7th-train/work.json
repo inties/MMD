@@ -1,0 +1,462 @@
+{
+  "id": "march7th-train",
+  "models": [
+    {
+      "role": "character",
+      "source": "UnityProject/Assets/LocalOnly/march7th-train/source/character/三月七.pmx",
+      "output": "UnityProject/Assets/LocalOnly/march7th-train/converted/character.fbx"
+    },
+    {
+      "role": "stage",
+      "source": "UnityProject/Assets/LocalOnly/march7th-train/source/stage/Stage0514.pmx",
+      "output": "UnityProject/Assets/LocalOnly/march7th-train/converted/stage.fbx"
+    }
+  ],
+  "motion": "UnityProject/Assets/LocalOnly/march7th-train/source/motion/export.fbx",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "characterBones": [
+    {
+      "human": "Hips",
+      "bone": "腰"
+    },
+    {
+      "human": "Spine",
+      "bone": "上半身"
+    },
+    {
+      "human": "Chest",
+      "bone": "上半身3"
+    },
+    {
+      "human": "UpperChest",
+      "bone": "上半身2"
+    },
+    {
+      "human": "Neck",
+      "bone": "首"
+    },
+    {
+      "human": "Head",
+      "bone": "頭"
+    },
+    {
+      "human": "LeftShoulder",
+      "bone": "左肩"
+    },
+    {
+      "human": "LeftUpperArm",
+      "bone": "左腕"
+    },
+    {
+      "human": "LeftLowerArm",
+      "bone": "左ひじ"
+    },
+    {
+      "human": "LeftHand",
+      "bone": "左手首"
+    },
+    {
+      "human": "LeftUpperLeg",
+      "bone": "左足D"
+    },
+    {
+      "human": "LeftLowerLeg",
+      "bone": "左ひざD"
+    },
+    {
+      "human": "LeftFoot",
+      "bone": "左足首D"
+    },
+    {
+      "human": "LeftToes",
+      "bone": "左足先EX"
+    },
+    {
+      "human": "LeftThumbProximal",
+      "bone": "左親指０"
+    },
+    {
+      "human": "LeftThumbIntermediate",
+      "bone": "左親指１"
+    },
+    {
+      "human": "LeftThumbDistal",
+      "bone": "左親指２"
+    },
+    {
+      "human": "LeftIndexProximal",
+      "bone": "左人指１"
+    },
+    {
+      "human": "LeftIndexIntermediate",
+      "bone": "左人指２"
+    },
+    {
+      "human": "LeftIndexDistal",
+      "bone": "左人指３"
+    },
+    {
+      "human": "LeftMiddleProximal",
+      "bone": "左中指１"
+    },
+    {
+      "human": "LeftMiddleIntermediate",
+      "bone": "左中指２"
+    },
+    {
+      "human": "LeftMiddleDistal",
+      "bone": "左中指３"
+    },
+    {
+      "human": "LeftRingProximal",
+      "bone": "左薬指１"
+    },
+    {
+      "human": "LeftRingIntermediate",
+      "bone": "左薬指２"
+    },
+    {
+      "human": "LeftRingDistal",
+      "bone": "左薬指３"
+    },
+    {
+      "human": "LeftLittleProximal",
+      "bone": "左小指１"
+    },
+    {
+      "human": "LeftLittleIntermediate",
+      "bone": "左小指２"
+    },
+    {
+      "human": "LeftLittleDistal",
+      "bone": "左小指３"
+    },
+    {
+      "human": "RightShoulder",
+      "bone": "右肩"
+    },
+    {
+      "human": "RightUpperArm",
+      "bone": "右腕"
+    },
+    {
+      "human": "RightLowerArm",
+      "bone": "右ひじ"
+    },
+    {
+      "human": "RightHand",
+      "bone": "右手首"
+    },
+    {
+      "human": "RightUpperLeg",
+      "bone": "右足D"
+    },
+    {
+      "human": "RightLowerLeg",
+      "bone": "右ひざD"
+    },
+    {
+      "human": "RightFoot",
+      "bone": "右足首D"
+    },
+    {
+      "human": "RightToes",
+      "bone": "右足先EX"
+    },
+    {
+      "human": "RightThumbProximal",
+      "bone": "右親指０"
+    },
+    {
+      "human": "RightThumbIntermediate",
+      "bone": "右親指１"
+    },
+    {
+      "human": "RightThumbDistal",
+      "bone": "右親指２"
+    },
+    {
+      "human": "RightIndexProximal",
+      "bone": "右人指１"
+    },
+    {
+      "human": "RightIndexIntermediate",
+      "bone": "右人指２"
+    },
+    {
+      "human": "RightIndexDistal",
+      "bone": "右人指３"
+    },
+    {
+      "human": "RightMiddleProximal",
+      "bone": "右中指１"
+    },
+    {
+      "human": "RightMiddleIntermediate",
+      "bone": "右中指２"
+    },
+    {
+      "human": "RightMiddleDistal",
+      "bone": "右中指３"
+    },
+    {
+      "human": "RightRingProximal",
+      "bone": "右薬指１"
+    },
+    {
+      "human": "RightRingIntermediate",
+      "bone": "右薬指２"
+    },
+    {
+      "human": "RightRingDistal",
+      "bone": "右薬指３"
+    },
+    {
+      "human": "RightLittleProximal",
+      "bone": "右小指１"
+    },
+    {
+      "human": "RightLittleIntermediate",
+      "bone": "右小指２"
+    },
+    {
+      "human": "RightLittleDistal",
+      "bone": "右小指３"
+    }
+  ],
+  "motionBones": [
+    {
+      "human": "Hips",
+      "bone": "Hips"
+    },
+    {
+      "human": "Spine",
+      "bone": "Spine1"
+    },
+    {
+      "human": "Chest",
+      "bone": "Spine2"
+    },
+    {
+      "human": "UpperChest",
+      "bone": "Chest"
+    },
+    {
+      "human": "Neck",
+      "bone": "Neck1"
+    },
+    {
+      "human": "Head",
+      "bone": "Head"
+    },
+    {
+      "human": "LeftShoulder",
+      "bone": "LeftShoulder"
+    },
+    {
+      "human": "LeftUpperArm",
+      "bone": "LeftArm"
+    },
+    {
+      "human": "LeftLowerArm",
+      "bone": "LeftForeArm"
+    },
+    {
+      "human": "LeftHand",
+      "bone": "LeftHand"
+    },
+    {
+      "human": "LeftUpperLeg",
+      "bone": "LeftLeg"
+    },
+    {
+      "human": "LeftLowerLeg",
+      "bone": "LeftShin"
+    },
+    {
+      "human": "LeftFoot",
+      "bone": "LeftFoot"
+    },
+    {
+      "human": "LeftToes",
+      "bone": "LeftToeBase"
+    },
+    {
+      "human": "LeftThumbProximal",
+      "bone": "LeftHandThumb1"
+    },
+    {
+      "human": "LeftThumbIntermediate",
+      "bone": "LeftHandThumb2"
+    },
+    {
+      "human": "LeftThumbDistal",
+      "bone": "LeftHandThumb3"
+    },
+    {
+      "human": "LeftIndexProximal",
+      "bone": "LeftHandIndex1"
+    },
+    {
+      "human": "LeftIndexIntermediate",
+      "bone": "LeftHandIndex2"
+    },
+    {
+      "human": "LeftIndexDistal",
+      "bone": "LeftHandIndex3"
+    },
+    {
+      "human": "LeftMiddleProximal",
+      "bone": "LeftHandMiddle1"
+    },
+    {
+      "human": "LeftMiddleIntermediate",
+      "bone": "LeftHandMiddle2"
+    },
+    {
+      "human": "LeftMiddleDistal",
+      "bone": "LeftHandMiddle3"
+    },
+    {
+      "human": "LeftRingProximal",
+      "bone": "LeftHandRing1"
+    },
+    {
+      "human": "LeftRingIntermediate",
+      "bone": "LeftHandRing2"
+    },
+    {
+      "human": "LeftRingDistal",
+      "bone": "LeftHandRing3"
+    },
+    {
+      "human": "LeftLittleProximal",
+      "bone": "LeftHandPinky1"
+    },
+    {
+      "human": "LeftLittleIntermediate",
+      "bone": "LeftHandPinky2"
+    },
+    {
+      "human": "LeftLittleDistal",
+      "bone": "LeftHandPinky3"
+    },
+    {
+      "human": "RightShoulder",
+      "bone": "RightShoulder"
+    },
+    {
+      "human": "RightUpperArm",
+      "bone": "RightArm"
+    },
+    {
+      "human": "RightLowerArm",
+      "bone": "RightForeArm"
+    },
+    {
+      "human": "RightHand",
+      "bone": "RightHand"
+    },
+    {
+      "human": "RightUpperLeg",
+      "bone": "RightLeg"
+    },
+    {
+      "human": "RightLowerLeg",
+      "bone": "RightShin"
+    },
+    {
+      "human": "RightFoot",
+      "bone": "RightFoot"
+    },
+    {
+      "human": "RightToes",
+      "bone": "RightToeBase"
+    },
+    {
+      "human": "RightThumbProximal",
+      "bone": "RightHandThumb1"
+    },
+    {
+      "human": "RightThumbIntermediate",
+      "bone": "RightHandThumb2"
+    },
+    {
+      "human": "RightThumbDistal",
+      "bone": "RightHandThumb3"
+    },
+    {
+      "human": "RightIndexProximal",
+      "bone": "RightHandIndex1"
+    },
+    {
+      "human": "RightIndexIntermediate",
+      "bone": "RightHandIndex2"
+    },
+    {
+      "human": "RightIndexDistal",
+      "bone": "RightHandIndex3"
+    },
+    {
+      "human": "RightMiddleProximal",
+      "bone": "RightHandMiddle1"
+    },
+    {
+      "human": "RightMiddleIntermediate",
+      "bone": "RightHandMiddle2"
+    },
+    {
+      "human": "RightMiddleDistal",
+      "bone": "RightHandMiddle3"
+    },
+    {
+      "human": "RightRingProximal",
+      "bone": "RightHandRing1"
+    },
+    {
+      "human": "RightRingIntermediate",
+      "bone": "RightHandRing2"
+    },
+    {
+      "human": "RightRingDistal",
+      "bone": "RightHandRing3"
+    },
+    {
+      "human": "RightLittleProximal",
+      "bone": "RightHandPinky1"
+    },
+    {
+      "human": "RightLittleIntermediate",
+      "bone": "RightHandPinky2"
+    },
+    {
+      "human": "RightLittleDistal",
+      "bone": "RightHandPinky3"
+    }
+  ],
+  "stageScale": 0.5,
+  "characterPosition": {
+    "x": 0,
+    "y": 0.05,
+    "z": 0
+  },
+  "cameraPosition": {
+    "x": 0,
+    "y": 1.1,
+    "z": 3.3
+  },
+  "cameraTarget": {
+    "x": 0,
+    "y": 0.9,
+    "z": 0
+  },
+  "physics": {
+    "cache": "UnityProject/Assets/LocalOnly/march7th-train/physics/secondary.bytes",
+    "dynamicBonePattern": "skirt_|Hair|髮|髪|belt_|rosette|ribbon",
+    "warmupFrames": 60,
+    "substeps": 10,
+    "solverIterations": 30
+  }
+}
