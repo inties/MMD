@@ -1,0 +1,460 @@
+{
+  "recoveredDate": "2026-10-27",
+  "scope": "旧UnityMmdStudio项目文档及9项长期记忆；不代表工程代码和资产恢复",
+  "snapshotComparisons": {
+    "AGENTS.md": true,
+    "PATH.md": false,
+    "PROGRESS.md": true,
+    "MEMORY.md": true,
+    "CODING.md": true,
+    "TEST.md": true
+  },
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 874,
+      "sha256": "157a9be331e9c05ef141269e8cd263fb844d74ce8e44ed8c0708be23296b1f24",
+      "sources": [
+        {
+          "snapshot": "rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2-30.txt",
+          "method": "完整JSON文件快照"
+        },
+        {
+          "session": "C:\\Users\\dengliyuan01\\.codex\\sessions\\2026\\10\\20\\rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2.jsonl",
+          "line": 72,
+          "timestamp": "2026-10-20T11:23:26.834Z",
+          "method": "有序回放原始unified_diff"
+        },
+        {
+          "session": "C:\\Users\\dengliyuan01\\.codex\\sessions\\2026\\10\\20\\rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2.jsonl",
+          "line": 90,
+          "timestamp": "2026-10-20T11:24:53.874Z",
+          "method": "有序回放原始unified_diff"
+        },
+        {
+          "snapshot": "rollout-2026-10-23T19-41-57-01a16891-5368-7461-aaf2-ff3ef7277785-32.txt",
+          "method": "迁移后完整快照复核；仅还原命令输出倍增换行"
+        }
+      ]
+    },
+    {
+      "path": "CODING.md",
+      "bytes": 511,
+      "sha256": "94dc11cc9cabd58e2214e38116899b5dd027a3c5eb00375472667ec35537bbb8",
+      "sources": [
+        {
+          "snapshot": "rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2-30.txt",
+          "method": "完整JSON文件快照"
+        },
+        {
+          "session": "C:\\Users\\dengliyuan01\\.codex\\sessions\\2026\\10\\20\\rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2.jsonl",
+          "line": 72,
+          "timestamp": "2026-10-20T11:23:26.834Z",
+          "method": "有序回放原始unified_diff"
+        },
+        {
+          "snapshot": "rollout-2026-10-23T19-41-57-01a16891-5368-7461-aaf2-ff3ef7277785-32.txt",
+          "method": "迁移后完整快照复核；仅还原命令输出倍增换行"
+        }
+      ]
+    },
+    {
+      "path": "TEST.md",
+      "bytes": 5842,
+      "sha256": "c9902e4cffcc4afaba2f2f57161691f0d729fca70904e0fa5c1884bd9ccf9691",
+      "sources": [
+        {
+          "snapshot": "rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2-30.txt",
+          "method": "完整JSON文件快照"
+        },
+        {
+          "session": "C:\\Users\\dengliyuan01\\.codex\\sessions\\2026\\10\\20\\rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2.jsonl",
+          "line": 72,
+          "timestamp": "2026-10-20T11:23:26.834Z",
+          "method": "有序回放原始unified_diff"
+        },
+        {
+          "session": "C:\\Users\\dengliyuan01\\.codex\\sessions\\2026\\10\\20\\rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2.jsonl",
+          "line": 90,
+          "timestamp": "2026-10-20T11:24:53.874Z",
+          "method": "有序回放原始unified_diff"
+        },
+        {
+          "snapshot": "rollout-2026-10-23T19-41-57-01a16891-5368-7461-aaf2-ff3ef7277785-32.txt",
+          "method": "迁移后完整快照复核；仅还原命令输出倍增换行"
+        }
+      ]
+    },
+    {
+      "path": "MEMORY.md",
+      "bytes": 973,
+      "sha256": "c334767b38cd46952442d97b58b14608ab8b7d7d1a4c9d81c12f3602e0e7857b",
+      "sources": [
+        {
+          "snapshot": "rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2-30.txt",
+          "method": "完整JSON文件快照"
+        },
+        {
+          "session": "C:\\Users\\dengliyuan01\\.codex\\sessions\\2026\\10\\20\\rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2.jsonl",
+          "line": 72,
+          "timestamp": "2026-10-20T11:23:26.834Z",
+          "method": "有序回放原始unified_diff"
+        },
+        {
+          "snapshot": "rollout-2026-10-23T19-41-57-01a16891-5368-7461-aaf2-ff3ef7277785-32.txt",
+          "method": "迁移后完整快照复核；仅还原命令输出倍增换行"
+        }
+      ]
+    },
+    {
+      "path": "PATH.md",
+      "bytes": 1958,
+      "sha256": "37c44b8bb83f862ed6fbc8b8425d63e17bc550dac1d9a4548ca90b3cbf425dff",
+      "sources": [
+        {
+          "snapshot": "rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2-30.txt",
+          "method": "完整JSON文件快照"
+        },
+        {
+          "session": "C:\\Users\\dengliyuan01\\.codex\\sessions\\2026\\10\\20\\rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2.jsonl",
+          "line": 72,
+          "timestamp": "2026-10-20T11:23:26.834Z",
+          "method": "有序回放原始unified_diff"
+        },
+        {
+          "session": "C:\\Users\\dengliyuan01\\.codex\\sessions\\2026\\10\\23\\rollout-2026-10-23T18-09-17-01a1683c-7e37-7912-a380-5d0528780f61.jsonl",
+          "line": 40,
+          "timestamp": "2026-10-23T10:11:34.669Z",
+          "method": "有序回放原始unified_diff"
+        },
+        {
+          "session": "C:\\Users\\dengliyuan01\\.codex\\sessions\\2026\\10\\23\\rollout-2026-10-23T18-09-17-01a1683c-7e37-7912-a380-5d0528780f61.jsonl",
+          "line": 180,
+          "timestamp": "2026-10-23T10:24:29.716Z",
+          "method": "有序回放原始unified_diff"
+        },
+        {
+          "snapshot": "rollout-2026-10-23T19-41-57-01a16891-5368-7461-aaf2-ff3ef7277785-32.txt",
+          "method": "迁移后完整快照复核；仅还原命令输出倍增换行"
+        }
+      ]
+    },
+    {
+      "path": "PROGRESS.md",
+      "bytes": 1462,
+      "sha256": "e9bffc5988bf82b8bf369aafb1ba78d18b68590aa03a454f916953e5781e64ff",
+      "sources": [
+        {
+          "snapshot": "rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2-30.txt",
+          "method": "完整JSON文件快照"
+        },
+        {
+          "session": "C:\\Users\\dengliyuan01\\.codex\\sessions\\2026\\10\\20\\rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2.jsonl",
+          "line": 72,
+          "timestamp": "2026-10-20T11:23:26.834Z",
+          "method": "有序回放原始unified_diff"
+        },
+        {
+          "session": "C:\\Users\\dengliyuan01\\.codex\\sessions\\2026\\10\\20\\rollout-2026-10-20T19-16-56-01a15907-5810-7510-80c3-3db8e6a302d2.jsonl",
+          "line": 683,
+          "timestamp": "2026-10-20T12:09:21.784Z",
+          "method": "有序回放原始unified_diff"
+        },
+        {
+          "snapshot": "rollout-2026-10-23T19-41-57-01a16891-5368-7461-aaf2-ff3ef7277785-32.txt",
+          "method": "迁移后完整快照复核；仅还原命令输出倍增换行"
+        }
+      ]
+    },
+    {
+      "path": "README.md",
+      "bytes": 2683,
+      "sha256": "dcf80fca0d7f5c25f6f4b4aa3f4901b3751bf897256ed0687809bae68c4cd73a",
+      "sources": [
+        {
+          "snapshot": "rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2-30.txt",
+          "method": "完整JSON文件快照"
+        },
+        {
+          "session": "C:\\Users\\dengliyuan01\\.codex\\sessions\\2026\\10\\20\\rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2.jsonl",
+          "line": 72,
+          "timestamp": "2026-10-20T11:23:26.834Z",
+          "method": "有序回放原始unified_diff"
+        },
+        {
+          "session": "C:\\Users\\dengliyuan01\\.codex\\sessions\\2026\\10\\20\\rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2.jsonl",
+          "line": 90,
+          "timestamp": "2026-10-20T11:24:53.874Z",
+          "method": "有序回放原始unified_diff"
+        },
+        {
+          "session": "C:\\Users\\dengliyuan01\\.codex\\sessions\\2026\\10\\20\\rollout-2026-10-20T19-16-56-01a15907-5810-7510-80c3-3db8e6a302d2.jsonl",
+          "line": 683,
+          "timestamp": "2026-10-20T12:09:21.784Z",
+          "method": "有序回放原始unified_diff"
+        },
+        {
+          "session": "C:\\Users\\dengliyuan01\\.codex\\sessions\\2026\\10\\23\\rollout-2026-10-23T18-09-17-01a1683c-7e37-7912-a380-5d0528780f61.jsonl",
+          "line": 40,
+          "timestamp": "2026-10-23T10:11:34.669Z",
+          "method": "有序回放原始unified_diff"
+        },
+        {
+          "session": "C:\\Users\\dengliyuan01\\.codex\\sessions\\2026\\10\\23\\rollout-2026-10-23T18-09-17-01a1683c-7e37-7912-a380-5d0528780f61.jsonl",
+          "line": 180,
+          "timestamp": "2026-10-23T10:24:29.716Z",
+          "method": "有序回放原始unified_diff"
+        },
+        {
+          "snapshot": "rollout-2026-10-23T19-41-57-01a16891-5368-7461-aaf2-ff3ef7277785-43.txt",
+          "method": "迁移后原README完整输出段"
+        }
+      ]
+    },
+    {
+      "path": "memory/blender-material-atlas.md",
+      "bytes": 1093,
+      "sha256": "4e2348a955026341b99d39ad440e47982710ef13739220fc023b6c0e28912784",
+      "sources": [
+        {
+          "snapshot": "rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2-38.txt",
+          "method": "完整JSON文件快照；原docs/memory移至memory"
+        }
+      ]
+    },
+    {
+      "path": "memory/blender-object-material-slots.md",
+      "bytes": 1216,
+      "sha256": "6f4fe141459028d9e359a8f59b86e1ee022a7ceb1bc225d4925fe5b11f8cb818",
+      "sources": [
+        {
+          "snapshot": "rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2-38.txt",
+          "method": "完整JSON文件快照；原docs/memory移至memory"
+        }
+      ]
+    },
+    {
+      "path": "memory/blender-render-depsgraph.md",
+      "bytes": 875,
+      "sha256": "8d2eadf4d2daa36a2e34fc8c8742fdd162e2f0041021a2251e3532d932e81610",
+      "sources": [
+        {
+          "snapshot": "rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2-38.txt",
+          "method": "完整JSON文件快照；原docs/memory移至memory"
+        }
+      ]
+    },
+    {
+      "path": "memory/manual-shadow-uv.md",
+      "bytes": 868,
+      "sha256": "9fad232a7027926b8a85934716800d33410f88680340dceb2c83ef524804640c",
+      "sources": [
+        {
+          "snapshot": "rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2-38.txt",
+          "method": "完整JSON文件快照；原docs/memory移至memory"
+        }
+      ]
+    },
+    {
+      "path": "memory/source-shading-semantics.md",
+      "bytes": 1153,
+      "sha256": "3510c2853daabceab5688afa01a855933bc201a65051ad4ed5c54d1375fc3473",
+      "sources": [
+        {
+          "snapshot": "rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2-38.txt",
+          "method": "完整JSON文件快照；原docs/memory移至memory"
+        }
+      ]
+    },
+    {
+      "path": "memory/unity-camera-background.md",
+      "bytes": 939,
+      "sha256": "29ed60d94dbefe1f2776dc67c524a5a695a8a2a909858c81f11d2f0b59235aa8",
+      "sources": [
+        {
+          "snapshot": "rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2-38.txt",
+          "method": "完整JSON文件快照；原docs/memory移至memory"
+        }
+      ]
+    },
+    {
+      "path": "memory/unity-force-anisotropy.md",
+      "bytes": 983,
+      "sha256": "dc30ef4f3ca62931e7d8e8191dc1090967b774888879c3a85474f1dd98f64a27",
+      "sources": [
+        {
+          "snapshot": "rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2-38.txt",
+          "method": "完整JSON文件快照；原docs/memory移至memory"
+        }
+      ]
+    },
+    {
+      "path": "memory/unity-process-environment.md",
+      "bytes": 864,
+      "sha256": "11e9e7bcbdc79d0208835831c8b2c29f31ac5dce407f02810c0261b9a413496e",
+      "sources": [
+        {
+          "snapshot": "rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2-38.txt",
+          "method": "完整JSON文件快照；原docs/memory移至memory"
+        },
+        {
+          "session": "C:\\Users\\dengliyuan01\\.codex\\sessions\\2026\\10\\20\\rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2.jsonl",
+          "line": 73,
+          "timestamp": "2026-10-20T11:23:28.810Z",
+          "method": "有序回放原始unified_diff"
+        }
+      ]
+    },
+    {
+      "path": "memory/unity-render-verification.md",
+      "bytes": 1116,
+      "sha256": "d70039a866ff046dd5316f156088036152653a39b884ab2455cc0070621d23e9",
+      "sources": [
+        {
+          "snapshot": "rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2-38.txt",
+          "method": "完整JSON文件快照；原docs/memory移至memory"
+        }
+      ]
+    },
+    {
+      "path": "docs/workflows/migration.md",
+      "bytes": 950,
+      "sha256": "8107e8ccdc34aa99910f5b751142ce0c2a52d3b2366087cffa1faf621fd11fc1",
+      "sources": [
+        {
+          "snapshot": "rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2-39.txt",
+          "method": "完整JSON文件快照"
+        }
+      ]
+    },
+    {
+      "path": "docs/tutorials/first-run.md",
+      "bytes": 1039,
+      "sha256": "dca33c68f870c58c1f42fc7c20bcad9956be521853b08adce1219e63b82ba3f7",
+      "sources": [
+        {
+          "snapshot": "rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2-39.txt",
+          "method": "完整JSON文件快照"
+        }
+      ]
+    },
+    {
+      "path": "docs/decisions/001-project-layout.md",
+      "bytes": 1051,
+      "sha256": "51754791719540a8fed02fc59872036116835dbdd812e307513c0c433806eaa0",
+      "sources": [
+        {
+          "snapshot": "rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2-39.txt",
+          "method": "完整JSON文件快照"
+        }
+      ]
+    },
+    {
+      "path": "docs/reference/rendering-gaps.md",
+      "bytes": 8182,
+      "sha256": "5a17fdeb5e7c16d1cc90d17c02e916bb89f0d1711fecf8a3490e8be02526c044",
+      "sources": [
+        {
+          "snapshot": "rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2-39.txt",
+          "method": "完整JSON文件快照"
+        },
+        {
+          "session": "C:\\Users\\dengliyuan01\\.codex\\sessions\\2026\\10\\20\\rollout-2026-10-20T19-16-56-01a15907-5810-7510-80c3-3db8e6a302d2.jsonl",
+          "line": 683,
+          "timestamp": "2026-10-20T12:09:21.784Z",
+          "method": "有序回放原始差异"
+        }
+      ]
+    },
+    {
+      "path": "works/prana-haomengge-classroom-full/README.md",
+      "bytes": 975,
+      "sha256": "d47ff4786e67a3cb72049dd1260e19857c9982dad37bc2a2bff6d358d8e89d43",
+      "sources": [
+        {
+          "snapshot": "rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2-39.txt",
+          "method": "完整JSON文件快照"
+        }
+      ]
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 482,
+      "sha256": "dc7575f8888d57806988aa9389365119bf57ef8dd288ff069a33d394062d7b76",
+      "sources": [
+        {
+          "snapshot": "rollout-2026-10-20T19-17-43-01a15908-0fa9-7b11-a012-0fd6d664e3d2-39.txt",
+          "method": "完整JSON文件快照"
+        }
+      ]
+    }
+  ],
+  "lastSnapshotVerification": {
+    "AGENTS.md": {
+      "snapshot": "rollout-2026-10-25T15-44-06-01a17204-469c-7832-9690-ed35f359f775-35.txt",
+      "date": "2026-10-25",
+      "matches": true
+    },
+    "CODING.md": {
+      "snapshot": "rollout-2026-10-25T15-44-06-01a17204-469c-7832-9690-ed35f359f775-35.txt",
+      "date": "2026-10-25",
+      "matches": true
+    },
+    "TEST.md": {
+      "snapshot": "rollout-2026-10-25T15-44-06-01a17204-469c-7832-9690-ed35f359f775-35.txt",
+      "date": "2026-10-25",
+      "matches": true
+    },
+    "PATH.md": {
+      "snapshot": "rollout-2026-10-25T15-44-06-01a17204-469c-7832-9690-ed35f359f775-26.txt",
+      "date": "2026-10-25",
+      "matches": true
+    },
+    "PROGRESS.md": {
+      "snapshot": "rollout-2026-10-25T15-44-06-01a17204-469c-7832-9690-ed35f359f775-26.txt",
+      "date": "2026-10-25",
+      "matches": true
+    },
+    "MEMORY.md": {
+      "snapshot": "rollout-2026-10-25T15-44-06-01a17204-469c-7832-9690-ed35f359f775-26.txt",
+      "date": "2026-10-25",
+      "matches": true
+    }
+  },
+  "snapshotComparisonNotes": {
+    "PATH.md": "差异来自后续迁移脚本加入正式仓库段落；归档采用迁移后完整快照，已通过10月25日读取记录验证。"
+  },
+  "activeDocuments": {
+    "AGENTS.md": {
+      "bytes": 691,
+      "sha256": "ff32dbc15d8526ee16229a558a7a63b56ed536acbeefe11e272d710f7e20d78f"
+    },
+    "PATH.md": {
+      "bytes": 1358,
+      "sha256": "3274e7d884925192bfb81bcb1e8910359f4ce9a764a83355d795528f14cb22f2"
+    },
+    "PROGRESS.md": {
+      "bytes": 662,
+      "sha256": "bfb372a7e52f3c8b96af14526e309169378cc3b19a8850c4ed950df1d9a327d4"
+    },
+    "MEMORY.md": {
+      "bytes": 1278,
+      "sha256": "a4cadcc65cf3154b767699dc3a3da7af597de9b3e38685a7d5a9a69be861e75d"
+    },
+    "CODING.md": {
+      "bytes": 414,
+      "sha256": "7bcad2eb5fa9b25e581ccc9334376feffa84a0349021bbdd34a8f46e69e79779"
+    },
+    "TEST.md": {
+      "bytes": 691,
+      "sha256": "95a1f0b9a5f2a71a538aaeecb586bd03192c651daf7f8bdbb0f11b31f02cc459"
+    }
+  },
+  "activeAdaptations": {
+    "date": "2026-10-27",
+    "scope": "旧工程已丢失；已确认的资料入口与新出现尚未核验的工程目录分别标明",
+    "rootDocuments": "规则、路径、进展、核验及记忆索引按当前资料仓库维护",
+    "historicalGuides": "旧运行、迁移、渲染与作品说明的完整内容保留在原文归档",
+    "memories": "保留技术结论，去除失效脚本入口，新增范围反馈记忆"
+  }
+}

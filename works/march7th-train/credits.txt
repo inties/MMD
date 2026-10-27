@@ -1,0 +1,4 @@
+模型：miHoYo / HoYoverse、神帝宇、给你柠檬椰果养乐多你会跟我玩吗
+场景：miHoYo / HoYoverse、Viero月城    动作：用户提供 export.fbx（原作者待补）
+渲染：Unity URP + Colin Leung / NiloToon Lite 教学示例
+物理：Blender Bullet / MMD Tools（预烘焙）

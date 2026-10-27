@@ -1,0 +1,110 @@
+{
+  "assets": [
+    {
+      "role": "character",
+      "path": "C:\\Users\\dengliyuan01\\Downloads\\Mar7th_by_给你柠檬椰果养乐多你会跟我玩吗_9e61a01fbd0739323b56b762210937ca.zip",
+      "sha256": "81a8dd07b8df660c2aa85673223ba1a241c2731db76c13cc83cb47cb50ee41d8",
+      "bytes": 7927018,
+      "title": "三月七",
+      "credits": [
+        "miHoYo / HoYoverse",
+        "神帝宇",
+        "给你柠檬椰果养乐多你会跟我玩吗"
+      ],
+      "sourceUrl": "https://www.aplaybox.com/details/model/3Z9TvNRzUCT2",
+      "license": "Restricted local video production; no commercial use or redistribution; package PMX contains credits, no separate readme."
+    },
+    {
+      "role": "stage",
+      "path": "C:\\Users\\dengliyuan01\\Downloads\\《崩坏：星穹铁道》星穹列车-观景车厢_by_Viero月城_d4470a4a4fa745855cf7df357dbdc955.zip",
+      "sha256": "6ed1622ae40aaea75bbef0a9832fc7864264116f2697ccd8e13dda5b94a4a8ec",
+      "bytes": 20413693,
+      "title": "星穹列车-观景车厢",
+      "credits": [
+        "miHoYo / HoYoverse",
+        "Viero月城"
+      ],
+      "sourceUrl": "https://www.aplaybox.com/details/model/hYYrP5YeFcUq",
+      "license": "Package Readme: Star Rail MMD video only; no commercial use or redistribution; edits for shots allowed."
+    },
+    {
+      "role": "motion",
+      "path": "C:\\Users\\dengliyuan01\\Downloads\\export.bip",
+      "sha256": "22af99ad1bfdafdf58906c6ee71aa9413a58b92f8ee9ce66858be43d91181a15",
+      "bytes": 4758165,
+      "credits": [
+        "User-provided motion; original creator unspecified"
+      ],
+      "license": "User-provided local production input; redistribution not authorized."
+    },
+    {
+      "role": "motion",
+      "path": "C:\\Users\\dengliyuan01\\Downloads\\export.fbx",
+      "sha256": "cd9c3688762b24a06c9df45fb7a5408e72b283b455c35dc66812bf7968f3081b",
+      "bytes": 3641776,
+      "credits": [
+        "User-provided motion; original creator unspecified"
+      ],
+      "license": "User-provided local production input; redistribution not authorized."
+    }
+  ],
+  "restrictedLocalOnly": true,
+  "tools": {
+    "Unity": "2022.3.62f3",
+    "URP": "14.0.12",
+    "Blender": "5.2.1",
+    "MMD Tools": "4.5.14",
+    "NiloToonLite": "fbe276e0df1d1f9379e13581c20b6a080a1a6977",
+    "opencc-python-reimplemented": "0.1.7",
+    "FFmpeg": "7.1-essentials_build-www.gyan.dev",
+    "imageio-ffmpeg": "0.6.0"
+  },
+  "derivedAssets": [
+    {
+      "path": "UnityProject/Assets/LocalOnly/march7th-train/converted/character.fbx",
+      "sha256": "f500c67ae85c59be3943e69043b92cf5d5f676ddcf69372584a9398aac2d2d44",
+      "guid": "a7a078c4700a58f49b7ea8f336afc510"
+    },
+    {
+      "path": "UnityProject/Assets/LocalOnly/march7th-train/converted/stage.fbx",
+      "sha256": "431ec975d828808c5c509e6267959a4ac5860b96dc224d44d3e7d74fa6f527fe",
+      "guid": "fed7745e0c7582542aa6f7c7812415d6"
+    },
+    {
+      "path": "UnityProject/Assets/LocalOnly/march7th-train/source/motion/export.fbx",
+      "sha256": "cd9c3688762b24a06c9df45fb7a5408e72b283b455c35dc66812bf7968f3081b",
+      "guid": "e3a809687d3cd0e46bd33805964ea3aa"
+    },
+    {
+      "path": "UnityProject/Assets/LocalOnly/march7th-train/generated/Work.unity",
+      "sha256": "a440e9cc3123919e8842ec43f562ad64fd266a377dff5c3813e0ca6deb8ccf6d",
+      "guid": "9b8262ac4345c6b4bafe9333a6e50eac"
+    },
+    {
+      "path": "UnityProject/Assets/LocalOnly/march7th-train/physics/secondary.bytes",
+      "sha256": "c8a62f65170ef5df1e51b35019fdc8c347fb49193e681e8e463e464f57870dc9",
+      "guid": "8b5882d80f27c8840bd7c14d296e3340"
+    },
+    {
+      "path": "UnityProject/Assets/LocalOnly/march7th-train/source/motion/export.json",
+      "sha256": "5ea4aa17037eee023c2dbb8deb1433d038a8c4167746f4bcf8dc915a27d12ac2",
+      "guid": "95bd000a908a27f4f806c5d4d4e5653a"
+    }
+  ],
+  "physics": {
+    "solver": "Blender Bullet with MMD Tools 4.5.14",
+    "cache": "UnityProject/Assets/LocalOnly/march7th-train/physics/secondary.bytes",
+    "bones": 223,
+    "frames": 1157,
+    "warmupFrames": 60,
+    "substeps": 10,
+    "solverIterations": 30,
+    "source": "PMX original rigid bodies, joints, collisions and physical material parameters; selected hair and cloth bones only"
+  },
+  "retargeting": {
+    "reference": "FBX bind/rest skeleton; canonical straight limbs",
+    "footIK": false,
+    "characterRootY": 0.05,
+    "validation": "Every source frame: knee/elbow angle error <= 5 degrees and shoe vertices above floor within 1 mm"
+  }
+}
