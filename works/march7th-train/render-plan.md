@@ -17,5 +17,5 @@
 
 - 01 定制后处理：Astra 检验通过，代码 `c85ec9a`；[效果对比与检验](../../outputs/march7th-train/render-milestones/01-post-processing/README.md)。
 - 02 角色材质与阴影：经过修改，Astra 复审通过；[效果对比与两轮检验](../../outputs/march7th-train/render-milestones/02-character/README.md)。
-- 03 车厢照明与材质：待完成。
+- 03 车厢照明与材质：经过修改，Astra 复审通过，代码 `ed525d8`；[效果对比与两轮检验](../../outputs/march7th-train/render-milestones/03-carriage/README.md)。
 - 04 整体收敛与复现：待完成。
