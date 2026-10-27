@@ -31,6 +31,19 @@ namespace MmdStudio
             Application.runInBackground = true;
             var arguments = Environment.GetCommandLineArgs();
             if (Array.IndexOf(arguments, "--capture") < 0) yield break;
+            // Capture overrides keep comparison images on the same scene and animation sample.
+            int widthIndex = Array.IndexOf(arguments, "--width");
+            if (widthIndex >= 0) width = int.Parse(arguments[widthIndex + 1]);
+            int heightIndex = Array.IndexOf(arguments, "--height");
+            if (heightIndex >= 0) height = int.Parse(arguments[heightIndex + 1]);
+            var stage = GameObject.Find("Train carriage").transform;
+            int scaleIndex = Array.IndexOf(arguments, "--stage-scale");
+            if (scaleIndex >= 0) stage.localScale = Vector3.one * float.Parse(arguments[scaleIndex + 1], System.Globalization.CultureInfo.InvariantCulture);
+            if (Array.IndexOf(arguments, "--face-camera") >= 0)
+            {
+                outputCamera.transform.position = new Vector3(0.28f, 1.49f, 0.45f);
+                outputCamera.transform.LookAt(new Vector3(0.28f, 1.49f, 0));
+            }
             int count = Mathf.RoundToInt(clip.length * fps) + 1;
             int startIndex = Array.IndexOf(arguments, "--start-frame");
             int startFrame = startIndex >= 0 ? int.Parse(arguments[startIndex + 1]) : 0;
@@ -75,7 +88,9 @@ namespace MmdStudio
                 sourceDuration = clip.length, elapsedSeconds = clock.Elapsed.TotalSeconds,
                 recordingFramesPerSecond = count / clock.Elapsed.TotalSeconds, cameraCallbacks = renderedFrames,
                 independentGpuMilliseconds = "unavailable", displayFramesPerSecond = "not measured",
-                physicsEnabled = secondary && secondary.isActiveAndEnabled, physicsBones = secondary ? secondary.BoneCount : 0
+                physicsEnabled = secondary && secondary.isActiveAndEnabled, physicsBones = secondary ? secondary.BoneCount : 0,
+                stageScale = stage.localScale.x, cameraPosition = outputCamera.transform.position,
+                cameraEulerAngles = outputCamera.transform.eulerAngles, cameraFieldOfView = outputCamera.fieldOfView
             }, true));
             Application.Quit();
         }
@@ -88,6 +103,8 @@ namespace MmdStudio
             public string independentGpuMilliseconds, displayFramesPerSecond;
             public bool physicsEnabled;
             public int physicsBones;
+            public float stageScale, cameraFieldOfView;
+            public Vector3 cameraPosition, cameraEulerAngles;
         }
     }
 }

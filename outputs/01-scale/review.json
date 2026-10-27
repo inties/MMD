@@ -1,0 +1,143 @@
+{
+  "feature": "01-scale",
+  "baselineCommit": "e2e803d26f0d403e128fed289c589ef1826a23f7",
+  "change": {
+    "stageScaleBefore": 0.5,
+    "stageScaleAfter": 0.35,
+    "characterScale": 1,
+    "characterPosition": {
+      "x": 0,
+      "y": 0.05,
+      "z": 0
+    },
+    "lightingAndMaterials": "unchanged"
+  },
+  "staticPose": {
+    "sourceFrame": 1156,
+    "sourceFps": 30,
+    "description": "Frozen final animation frame with lowered hands",
+    "physicsCacheSha256": "c8a62f65170ef5df1e51b35019fdc8c347fb49193e681e8e463e464f57870dc9"
+  },
+  "captures": {
+    "before-full": {
+      "startFrame": 1156,
+      "width": 2560,
+      "height": 1440,
+      "stageScale": 0.5,
+      "cameraPosition": {
+        "x": 0.0,
+        "y": 1.100000023841858,
+        "z": 3.299999952316284
+      },
+      "cameraEulerAngles": {
+        "x": 3.4682300090789795,
+        "y": 180.0,
+        "z": 0.0
+      },
+      "cameraFieldOfView": 38.0,
+      "physicsEnabled": true,
+      "physicsBones": 223
+    },
+    "after-full": {
+      "startFrame": 1156,
+      "width": 2560,
+      "height": 1440,
+      "stageScale": 0.3499999940395355,
+      "cameraPosition": {
+        "x": 0.0,
+        "y": 1.100000023841858,
+        "z": 3.299999952316284
+      },
+      "cameraEulerAngles": {
+        "x": 3.4682300090789795,
+        "y": 180.0,
+        "z": 0.0
+      },
+      "cameraFieldOfView": 38.0,
+      "physicsEnabled": true,
+      "physicsBones": 223
+    },
+    "before-face": {
+      "startFrame": 1156,
+      "width": 2560,
+      "height": 1440,
+      "stageScale": 0.5,
+      "cameraPosition": {
+        "x": 0.2800000011920929,
+        "y": 1.4900000095367432,
+        "z": 0.44999998807907104
+      },
+      "cameraEulerAngles": {
+        "x": 0.0,
+        "y": 180.0,
+        "z": 0.0
+      },
+      "cameraFieldOfView": 38.0,
+      "physicsEnabled": true,
+      "physicsBones": 223
+    },
+    "after-face": {
+      "startFrame": 1156,
+      "width": 2560,
+      "height": 1440,
+      "stageScale": 0.3499999940395355,
+      "cameraPosition": {
+        "x": 0.2800000011920929,
+        "y": 1.4900000095367432,
+        "z": 0.44999998807907104
+      },
+      "cameraEulerAngles": {
+        "x": 0.0,
+        "y": 180.0,
+        "z": 0.0
+      },
+      "cameraFieldOfView": 38.0,
+      "physicsEnabled": true,
+      "physicsBones": 223
+    }
+  },
+  "png": {
+    "before-full.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "2bd34230843cac1f1b6b33ba82d956bf3d56b982b610a7313f54619c2a26bc99"
+    },
+    "after-full.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "9dbe1a06a3acbb85c2d8f20d250e8f9e5f59ff5bf84a38bda2772eb607d106c3"
+    },
+    "before-face.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "08022ab288c8939181072a0fda7501d18bb333527f1e42468eb7b89f9f737bef"
+    },
+    "after-face.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "988d1d1a99950c6d3c5e7a592af11e6620e2d42077f5f67cab129acc8450fcba"
+    },
+    "comparison.png": {
+      "width": 2560,
+      "height": 1512,
+      "sha256": "1569bbfe8223edf04a2cf24aa8a245baeed795e3629a5ae9abfc8d864567d92a"
+    }
+  },
+  "verification": {
+    "allCapturesComplete": true,
+    "allSourcePngDimensionsMatch": true,
+    "cameraBeforeAfterMatch": true,
+    "independentVisualReview": "passed: primary reviewed both fixed-camera pairs; stage scale 0.35 improves furniture-to-character proportions while preserving character size, pose, lighting and materials"
+  },
+  "reproduce": {
+    "workingDirectory": "C:\\repos\\MmdAuthorResearchRecovery",
+    "build": "& ./tools/run_unity.ps1 -Work 'UnityProject/works/march7th-train/work.json' -Log 'tmp/scale/reproduce-build.log'",
+    "note": "Wait for the Unity process to finish successfully before capture. Use fresh output directories. Start captures as hidden processes when running unattended.",
+    "capture": {
+      "before-full": "& ./build/march7th-train/player/MmdWork.exe --capture --frames 1 --start-frame 1156 --width 2560 --height 1440 --stage-scale 0.5 --output ./tmp/scale/reproduce-before-full -screen-width 960 -screen-height 540 -screen-fullscreen 0 -force-d3d11 -logFile ./tmp/scale/reproduce-before-full.log",
+      "after-full": "& ./build/march7th-train/player/MmdWork.exe --capture --frames 1 --start-frame 1156 --width 2560 --height 1440 --stage-scale 0.35 --output ./tmp/scale/reproduce-after-full -screen-width 960 -screen-height 540 -screen-fullscreen 0 -force-d3d11 -logFile ./tmp/scale/reproduce-after-full.log",
+      "before-face": "& ./build/march7th-train/player/MmdWork.exe --capture --frames 1 --start-frame 1156 --width 2560 --height 1440 --stage-scale 0.5 --face-camera --output ./tmp/scale/reproduce-before-face -screen-width 960 -screen-height 540 -screen-fullscreen 0 -force-d3d11 -logFile ./tmp/scale/reproduce-before-face.log",
+      "after-face": "& ./build/march7th-train/player/MmdWork.exe --capture --frames 1 --start-frame 1156 --width 2560 --height 1440 --stage-scale 0.35 --face-camera --output ./tmp/scale/reproduce-after-face -screen-width 960 -screen-height 540 -screen-fullscreen 0 -force-d3d11 -logFile ./tmp/scale/reproduce-after-face.log"
+    }
+  }
+}
