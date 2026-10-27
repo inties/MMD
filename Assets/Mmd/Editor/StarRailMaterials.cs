@@ -2,6 +2,7 @@
 using System.IO;
 using System.Linq;
 using HSR.NPRShader;
+using HSR.NPRShader.Utils;
 using UnityEditor;
 using UnityEditor.Presets;
 using UnityEngine;
@@ -17,6 +18,26 @@ namespace MmdStudio.Editor
         public static string ShaderName(WorkBuilder.MaterialInfo info) => ShaderRoot +
             (info.name == "目影" ? "EyeShadow" : info.name == "发" ? "Hair" :
              info.texture.Contains("Face") || info.name == "表情" ? "Face" : "Body");
+
+        // Skinning retains the imported bone matrices; only the render node needs meter-scale shader parameters.
+        public static void PrepareGeometry(GameObject character, string output)
+        {
+            var renderer = character.GetComponentInChildren<SkinnedMeshRenderer>();
+            var path = output + "/StarRailCharacterMesh.asset";
+            var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(path);
+            if (!mesh)
+            {
+                mesh = Object.Instantiate(renderer.sharedMesh);
+                AssetDatabase.CreateAsset(mesh, path);
+            }
+            else if (mesh != renderer.sharedMesh) EditorUtility.CopySerialized(renderer.sharedMesh, mesh);
+            mesh.name = "StarRailCharacterMesh";
+            NormalUtility.SmoothAndStore(mesh, NormalUtility.StoreMode.ObjectSpaceTangent, false);
+            renderer.sharedMesh = mesh;
+            renderer.transform.localScale = Vector3.one;
+            renderer.renderingLayerMask = 2;
+            EditorUtility.SetDirty(mesh);
+        }
 
         // Official presets distinguish linear data maps from the sRGB color ramps.
         static Texture2D Map(string directory, string name, string preset)
@@ -51,6 +72,7 @@ namespace MmdStudio.Editor
             var path = info.texture.Replace("UnityProject/", "");
             material.SetTexture("_MainTex", AssetDatabase.LoadAssetAtPath<Texture2D>(path));
             material.SetColor("_Color", new Color(info.color[0], info.color[1], info.color[2], info.color[3]));
+            if (info.name.StartsWith("肌")) material.SetColor("_Color", new Color(1, 0.98f, 0.96f));
             material.SetFloat("_Model", 1);
             material.EnableKeyword("_MODEL_MMD");
             material.DisableKeyword("_MODEL_GAME");
@@ -58,28 +80,31 @@ namespace MmdStudio.Editor
             material.SetFloat("_AlphaTestThreshold", 0.4f);
             material.EnableKeyword("_ALPHATEST_ON");
             material.SetFloat("_EmissionIntensity", 0);
-            material.SetFloat("_OutlineNormal", 1);
-            material.EnableKeyword("_OUTLINENORMAL_NORMAL");
-            material.DisableKeyword("_OUTLINENORMAL_TANGENT");
-            material.SetFloat("_OutlineZOffset", -0.00001f);
+            material.SetFloat("_OutlineNormal", 0);
+            material.EnableKeyword("_OUTLINENORMAL_TANGENT");
+            material.DisableKeyword("_OUTLINENORMAL_NORMAL");
+            material.SetFloat("_OutlineZOffset", -0.0001f);
             bool face = material.shader.name.EndsWith("/Face");
-            // FBX mesh transforms contain the centimeter conversion; cancel it for outline width only.
-            float meshScale = character.GetComponentInChildren<SkinnedMeshRenderer>().transform.lossyScale.x;
-            material.SetFloat("_OutlineWidth", face ? 0 : 0.8f / Mathf.Abs(meshScale));
+            material.SetFloat("_OutlineWidth", face ? 0.25f : 0.9f);
+            material.SetFloat("_SelfShadowDepthBias", -0.002f);
+            material.SetFloat("_SelfShadowNormalBias", 0);
             for (int id = 0; id < 8; id++)
             {
                 if (material.HasProperty("_OutlineColor" + id)) material.SetColor("_OutlineColor" + id, new Color(0.18f, 0.12f, 0.19f));
-                if (material.HasProperty("_SpecularIntensity" + id)) material.SetFloat("_SpecularIntensity" + id, info.name == "发" ? 0.45f : 0.25f);
-                if (material.HasProperty("_SpecularShininess" + id)) material.SetFloat("_SpecularShininess" + id, 60);
-                if (material.HasProperty("_SpecularRoughness" + id)) material.SetFloat("_SpecularRoughness" + id, 0.12f);
+                if (material.HasProperty("_SpecularIntensity" + id)) material.SetFloat("_SpecularIntensity" + id, info.name == "发" ? 0.65f : 0.25f);
+                if (material.HasProperty("_SpecularShininess" + id)) material.SetFloat("_SpecularShininess" + id, info.name == "发" ? 20 : 60);
+                if (material.HasProperty("_SpecularRoughness" + id)) material.SetFloat("_SpecularRoughness" + id, info.name == "发" ? 0.04f : 0.12f);
             }
             if (face)
             {
                 bool eye = new[] { "白目", "瞳", "瞳高光", "睫", "眉", "二重" }.Contains(info.name);
                 material.SetTexture("_FaceMap", NeutralFaceMap(output, eye));
                 material.SetTexture("_ExpressionMap", Texture2D.blackTexture);
-                material.SetColor("_ShadowColor", new Color(0.92f, 0.84f, 0.84f));
+                material.SetColor("_Color", new Color(1, 0.99f, 0.98f));
+                material.SetColor("_ShadowColor", new Color(0.96f, 0.93f, 0.94f));
                 material.SetFloat("_EyeAlwaysLit", 0.45f);
+                material.SetFloat("_HairShadowDistance", 0.02f);
+                material.SetFloat("_MaxEyeHairDistance", 0.025f);
                 return;
             }
             string maps = Path.GetDirectoryName(Path.GetDirectoryName(path)).Replace('\\', '/') + "/Texture2D";
@@ -95,6 +120,14 @@ namespace MmdStudio.Editor
 
         public static void ConfigureRenderer(UniversalRendererData data)
         {
+            // URP clamps light masks to named layers; the character layer must exist before using bit 1.
+            var global = new SerializedObject(AssetDatabase.LoadMainAssetAtPath("Assets/UniversalRenderPipelineGlobalSettings.asset"));
+            var layers = global.FindProperty("m_RenderingLayerNames");
+            layers.arraySize = 2;
+            layers.GetArrayElementAtIndex(0).stringValue = "Environment";
+            layers.GetArrayElementAtIndex(1).stringValue = "Character";
+            global.FindProperty("m_ValidRenderingLayers").intValue = 3;
+            global.ApplyModifiedPropertiesWithoutUndo();
             data.renderingMode = RenderingMode.Forward;
             data.depthPrimingMode = DepthPrimingMode.Disabled;
             var feature = data.rendererFeatures.OfType<StarRailRendererFeature>().FirstOrDefault();
@@ -106,8 +139,8 @@ namespace MmdStudio.Editor
                 data.rendererFeatures.Add(feature);
             }
             var settings = new SerializedObject(feature);
-            settings.FindProperty("m_EnableSelfShadow").boolValue = false;
-            settings.FindProperty("m_EnableFrontHairShadow").boolValue = false;
+            settings.FindProperty("m_EnableSelfShadow").boolValue = true;
+            settings.FindProperty("m_EnableFrontHairShadow").boolValue = true;
             settings.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(data);
         }
@@ -116,8 +149,8 @@ namespace MmdStudio.Editor
         public static void ConfigureController(GameObject character, Animator animator)
         {
             var controller = character.GetComponent<StarRailCharacterRenderingController>() ?? character.AddComponent<StarRailCharacterRenderingController>();
-            controller.IsCastingShadow = false;
-            controller.RampCoolWarmMix = 0.7f;
+            controller.IsCastingShadow = true;
+            controller.RampCoolWarmMix = 0.6f;
             var head = animator.GetBoneTransform(HumanBodyBones.Head);
             var axes = new[] { head.forward, -head.forward, -head.right, head.right, head.up, -head.up };
             int Axis(Vector3 direction) => Enumerable.Range(0, axes.Length).OrderByDescending(i => Vector3.Dot(axes[i], direction)).First();
