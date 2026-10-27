@@ -7,7 +7,7 @@
 ## 2026-10-27
 
 - Added：恢复项目规则、路径、进展、测试说明及九条原始长期记忆，原文与来源归档于 `docs/recovered-project/`。
-- Added：根据新提供的素材重新建立 Unity 2022.3.62f3 / URP 14.0.12 工程，采用固定版本的 NiloToon Lite 教学 Shader，打通 PMX 转换、材质绑定、基于真实绑定骨架的人形动画重定向与播放器构建；导入和构建加入源关节回归及鞋底间隙校验。
+- Added：根据新提供的素材重新建立 Unity 2022.3.62f3 / URP 14.0.12 工程，打通 PMX 转换、材质绑定、基于真实绑定骨架的人形动画重定向与播放器构建；导入和构建加入源关节回归及鞋底间隙校验。当前静态渲染采用固定版本的 StarRail NPR Shader，完成角色材质、阴影、车厢照明与定制后处理校准；分阶段对比图和独立视觉检验见[渲染阶段计划](works/march7th-train/render-plan.md)。
 - Added：建立按帧 GPU 录制、署名编码及完整视频解码检查入口，支持 PMX 头发与裙摆物理离线求解、缓存回放及实际蒙皮验证；作品配置、受限素材与输出按目录职责维护，外观验收状态见 [作品说明](works/march7th-train/README.md)。
 
 误删前的实现与验收进展见 [原项目里程碑](docs/recovered-project/original/PROGRESS.md)。

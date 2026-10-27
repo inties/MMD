@@ -2,6 +2,8 @@
 
 当前仓库：`C:\repos\MmdAuthorResearchRecovery`，维护 MMD 资料及本次重新建立的 Unity 制作工程。原工程的历史路径和验收状态不沿用到新工程。
 
+根目录 Git 管理资料、作品配置和效果记录；`UnityProject/` 保留独立 Git 历史，管理 Unity 代码、依赖和工程设置。
+
 ## 当前目录
 
 | 路径 | 职责 |
@@ -17,6 +19,7 @@
 | `tools/`、`tools/blender/` | 本地资产转换、Unity 启动、录制和视频编码入口 |
 | `tools/vendor/` | 固定版本的转换依赖及许可 |
 | `build/` | 不入 Git 的播放器、录制序列和候选视频 |
+| `outputs/` | 需要保留的渲染阶段对比、视觉检验和参数记录 |
 | `tmp/` | 可删除的临时代码、日志与验证暂存 |
 
 

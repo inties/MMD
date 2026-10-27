@@ -54,7 +54,7 @@
     "URP": "14.0.12",
     "Blender": "5.2.1",
     "MMD Tools": "4.5.14",
-    "NiloToonLite": "fbe276e0df1d1f9379e13581c20b6a080a1a6977",
+    "StarRailNPRShader": "bf44567f389834b8be5e3095e5ff507caa8764fb",
     "opencc-python-reimplemented": "0.1.7",
     "FFmpeg": "7.1-essentials_build-www.gyan.dev",
     "imageio-ffmpeg": "0.6.0"
@@ -77,7 +77,7 @@
     },
     {
       "path": "UnityProject/Assets/LocalOnly/march7th-train/generated/Work.unity",
-      "sha256": "a440e9cc3123919e8842ec43f562ad64fd266a377dff5c3813e0ca6deb8ccf6d",
+      "sha256": "d38cc2bd75c4c52c8bdcbb55b09bce5205d33b9d27f20bdd7206994b6f5fd894",
       "guid": "9b8262ac4345c6b4bafe9333a6e50eac"
     },
     {

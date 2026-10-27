@@ -1,0 +1,153 @@
+{
+  "unityVersion": "2022.3.62f3",
+  "scene": "Assets/LocalOnly/march7th-train/generated/Work.unity",
+  "colorSpace": "Linear",
+  "stageScale": 0.5,
+  "characterRendererScale": 1.0,
+  "shaderModelScale": 0.66667,
+  "characterRenderingLayer": 2,
+  "mainLightLayers": 3,
+  "mainLightShadowLayers": 2,
+  "additionalLightsPerObject": 8,
+  "additionalLightShadows": true,
+  "customBloom": {
+    "active": true,
+    "intensity": 0.35,
+    "threshold": 0.8,
+    "charactersOnly": false
+  },
+  "customTonemapping": {
+    "active": true,
+    "mode": "ACES"
+  },
+  "lights": [
+    {
+      "name": "Ceiling light 0.4",
+      "type": "Point",
+      "intensity": 14.0,
+      "range": 6.0,
+      "shadows": "Soft",
+      "position": [
+        0.0,
+        2.85,
+        0.4
+      ]
+    },
+    {
+      "name": "Interior bounce 120",
+      "type": "Directional",
+      "intensity": 0.35,
+      "range": 10.0,
+      "shadows": "None",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Ceiling light -5",
+      "type": "Point",
+      "intensity": 14.0,
+      "range": 6.0,
+      "shadows": "Soft",
+      "position": [
+        0.0,
+        2.85,
+        -5.0
+      ]
+    },
+    {
+      "name": "Ceiling light -9",
+      "type": "Point",
+      "intensity": 14.0,
+      "range": 6.0,
+      "shadows": "None",
+      "position": [
+        0.0,
+        2.85,
+        -9.0
+      ]
+    },
+    {
+      "name": "Interior bounce 180",
+      "type": "Directional",
+      "intensity": 0.22,
+      "range": 10.0,
+      "shadows": "None",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Ceiling light 4",
+      "type": "Point",
+      "intensity": 14.0,
+      "range": 6.0,
+      "shadows": "None",
+      "position": [
+        0.0,
+        2.85,
+        4.0
+      ]
+    },
+    {
+      "name": "Key light",
+      "type": "Directional",
+      "intensity": 1.0,
+      "range": 10.0,
+      "shadows": "Soft",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "cameraPresets": [
+    {
+      "name": "Character full",
+      "position": [
+        0.0,
+        1.1,
+        3.3
+      ],
+      "target": [
+        0.0,
+        0.9,
+        0.0
+      ],
+      "fieldOfView": 38
+    },
+    {
+      "name": "Face",
+      "position": [
+        0.0,
+        1.4,
+        1.38
+      ],
+      "target": [
+        0.0,
+        1.37,
+        0.0
+      ],
+      "fieldOfView": 38
+    },
+    {
+      "name": "Carriage",
+      "position": [
+        0.0,
+        1.55,
+        6.6
+      ],
+      "target": [
+        0.0,
+        1.8,
+        -4.0
+      ],
+      "fieldOfView": 58
+    }
+  ]
+}

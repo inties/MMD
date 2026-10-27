@@ -4,9 +4,11 @@
 
 ## 渲染方案
 
-采用 [作者渲染与制作资料](../../docs/reference/作者渲染与制作资料.md) 中列出的 URP / NiloToon Lite 教学路线：角色使用基础卡通明暗和描边，车厢使用 URP Lit，三色环境光配合一盏方向光，线性色彩空间、MSAA 4x。该方案用于建立简洁的本地制作入口，不等同于作者修改版或 NiloToon 商业完整版。
+当前采用 [StarRail NPR Shader](https://github.com/stalomeow/StarRailNPRShader)，固定提交为 `bf44567f389834b8be5e3095e5ff507caa8764fb`。角色使用 MMD 模式、分区材质、平滑描边、自阴影、刘海投影与地面投影；通过渲染层使车厢顶棚不遮住角色的造型主光。工程使用线性色彩空间、HDR 和 MSAA 4x。
 
-[官方教学示例](https://github.com/ColinLeung-NiloCat/UnityURPToonLitShaderExample)以 MIT 许可提供。固定提交和本地兼容补丁记录在 Shader 目录的 `source.json`。
+车厢采用 URP Lit 材质，顶灯使用独立发光材质，配合暖白局部灯、环境底光、屏幕空间反射与烘焙反射贴图。后处理使用 StarRail 定制 Bloom 和 Tonemapping。当前素材缺少原始 FaceMap 与游戏天空，因此脸部明暗和窗外星云仍有差距。
+
+四阶段静态渲染的对比图、GPT-6 Astra 检验和代码提交记录见[渲染阶段计划](render-plan.md)。[作者说明](https://srshader.stalomeow.com/latest/)是当前材质与管线配置依据；早期 NiloToon 教学 Shader 保留在第三方目录中。
 
 ## 资产与制作参数
 
@@ -21,4 +23,4 @@
 
 播放器位于 `build/march7th-train/player/`。关节修复版候选输出位于 `build/march7th-train/candidate-20261027-04-joint-fix/`；录制序列、完成报告、视频和完整解码结果保存在同一输出目录。`candidate-20261027-03-physics/` 为保留错误参考姿态的物理版对照，前两版保留早期导入与脚部 IK 配置。
 
-当前状态：源动作参考姿态与关节偏差已修复，物理已重新烘焙，新候选待外观验收。构建与姿态导出均逐帧检查源膝、肘角度及鞋底间隙。复现步骤见 [运行指南](../../docs/tutorials/unity-first-run.md)。第三方模型、场景和动作仅限本地使用，不上传、不公开、不再分发。
+当前 Unity 静态渲染已完成分阶段视觉检验；本次验收覆盖静态画面，以上历史播放器和视频候选保留原记录。既有源动作参考姿态与关节修复、物理缓存及逐帧姿态校验入口保持原有范围。复现步骤见[运行指南](../../docs/tutorials/unity-first-run.md)，本次外观配置及差距见[渲染阶段计划](render-plan.md)。第三方模型、场景和动作仅限本地使用，不上传、不公开、不再分发。
