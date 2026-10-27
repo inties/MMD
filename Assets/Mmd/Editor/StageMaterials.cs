@@ -1,6 +1,7 @@
 // Restores the supplied train's PBR maps, window cutout and visible luminaires for URP.
 using System.IO;
 using System.Text.RegularExpressions;
+using HSR.NPRShader.PostProcessing;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -135,9 +136,16 @@ namespace MmdStudio.Editor
             var profile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(output + "/InteriorVolume.asset");
             if (!profile) { profile = ScriptableObject.CreateInstance<VolumeProfile>(); AssetDatabase.CreateAsset(profile, output + "/InteriorVolume.asset"); }
             if (!profile.TryGet<Bloom>(out var bloom)) { bloom = profile.Add<Bloom>(); AssetDatabase.AddObjectToAsset(bloom, profile); }
-            bloom.active = true; bloom.intensity.Override(0.22f); bloom.threshold.Override(0.8f); bloom.scatter.Override(0.65f);
+            bloom.active = false;
             if (!profile.TryGet<Tonemapping>(out var tone)) { tone = profile.Add<Tonemapping>(); AssetDatabase.AddObjectToAsset(tone, profile); }
-            tone.active = true; tone.mode.Override(TonemappingMode.Neutral);
+            tone.active = false;
+            // StarRail's curve and bloom run together before URP's remaining post effects.
+            if (!profile.TryGet<CustomBloom>(out var hsrBloom)) { hsrBloom = profile.Add<CustomBloom>(); AssetDatabase.AddObjectToAsset(hsrBloom, profile); }
+            hsrBloom.active = true;
+            hsrBloom.Intensity.Override(0.35f); hsrBloom.Threshold.Override(0.8f);
+            hsrBloom.CharactersOnly.Override(false);
+            if (!profile.TryGet<CustomTonemapping>(out var hsrTone)) { hsrTone = profile.Add<CustomTonemapping>(); AssetDatabase.AddObjectToAsset(hsrTone, profile); }
+            hsrTone.active = true; hsrTone.Mode.Override(CustomTonemappingMode.ACES);
             if (!profile.TryGet<ScreenSpaceReflection>(out var ssr)) { ssr = profile.Add<ScreenSpaceReflection>(); AssetDatabase.AddObjectToAsset(ssr, profile); }
             ssr.state.Override(ScreenSpaceReflection.State.Enabled);
             ssr.algorithm.Override(ScreenSpaceReflection.Algorithm.Approximation);
