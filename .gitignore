@@ -5,6 +5,8 @@
 /UnityProject/[Uu]ser[Ss]ettings/
 /UnityProject/LocalPackages/
 /UnityProject/tmp/
+# The Unity project retains its existing independent Git history.
+/UnityProject/
 /UnityProject/Assets/LocalOnly/**
 !/UnityProject/Assets/LocalOnly/**/
 !/UnityProject/Assets/LocalOnly/**/*.meta
