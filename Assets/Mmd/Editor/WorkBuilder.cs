@@ -148,25 +148,17 @@ namespace MmdStudio.Editor
             var info = JsonUtility.FromJson<ModelInfo>(File.ReadAllText(Path.ChangeExtension(modelPath, ".json")));
             var materials = info.materials.ToDictionary(m => m.name, m =>
             {
-                var shader = Shader.Find(character ? "SimpleURPToonLitExample(With Outline)" : "Universal Render Pipeline/Lit");
+                var shader = Shader.Find(character ? StarRailMaterials.ShaderName(m) : "Universal Render Pipeline/Lit");
                 var material = new Material(shader) { name = m.name };
-                var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(Asset(m.texture));
-                material.SetTexture("_BaseMap", texture);
-                material.SetColor("_BaseColor", new Color(m.color[0], m.color[1], m.color[2], m.color[3]));
-                material.SetFloat("_Cutoff", 0.4f);
                 if (character)
                 {
-                    material.SetFloat("_UseAlphaClipping", 1);
-                    material.EnableKeyword("_UseAlphaClipping");
-                    bool face = m.texture.Contains("Face");
-                    material.SetFloat("_IsFace", face ? 1 : 0);
-                    material.SetFloat("_OutlineWidth", face ? 0 : 0.65f);
-                    material.SetColor("_OutlineColor", new Color(0.25f, 0.18f, 0.25f));
-                    material.SetFloat("_ReceiveShadowMappingAmount", face ? 0 : 0.35f);
-                    material.SetColor("_IndirectLightMinColor", new Color(0.4f, 0.4f, 0.45f));
+                    StarRailMaterials.Configure(material, m, instance, directory);
                 }
                 else
                 {
+                    material.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(Asset(m.texture)));
+                    material.SetColor("_BaseColor", new Color(m.color[0], m.color[1], m.color[2], m.color[3]));
+                    material.SetFloat("_Cutoff", 0.4f);
                     material.SetFloat("_Cull", m.doubleSided ? 0 : 2);
                     material.SetFloat("_Smoothness", 0.18f);
                     material.SetFloat("_AlphaClip", 1);
@@ -210,6 +202,7 @@ namespace MmdStudio.Editor
             pipeline.supportsCameraDepthTexture = true;
             pipeline.supportsCameraOpaqueTexture = true;
             StageMaterials.ConfigureRenderer(rendererData, pipeline, output);
+            StarRailMaterials.ConfigureRenderer(rendererData);
             pipeline.shadowDistance = 20;
             GraphicsSettings.defaultRenderPipeline = pipeline;
             QualitySettings.renderPipeline = pipeline;
@@ -236,6 +229,7 @@ namespace MmdStudio.Editor
             var animator = character.GetComponent<Animator>();
             animator.runtimeAnimatorController = controller;
             animator.applyRootMotion = true;
+            StarRailMaterials.ConfigureController(character, animator);
             if (work.physics != null && !string.IsNullOrEmpty(work.physics.cache))
             {
                 var secondary = character.AddComponent<BakedSecondaryMotion>();

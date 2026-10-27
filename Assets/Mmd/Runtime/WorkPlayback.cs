@@ -6,6 +6,7 @@ using System.IO;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using HSR.NPRShader;
 
 namespace MmdStudio
 {
@@ -82,6 +83,7 @@ namespace MmdStudio
             var initialPosition = animator.transform.position;
             var initialRotation = animator.transform.rotation;
             var secondary = animator.GetComponent<BakedSecondaryMotion>();
+            var characterRendering = animator.GetComponent<StarRailCharacterRenderingController>();
             for (int frame = 0; frame < count; frame++)
             {
                 animator.Play("Source motion", 0, (startFrame + frame) / (fps * clip.length));
@@ -89,6 +91,8 @@ namespace MmdStudio
                 // Absolute samples avoid accumulating root deltas when seeking to a normalized time.
                 animator.transform.SetPositionAndRotation(initialPosition, initialRotation);
                 if (secondary && secondary.isActiveAndEnabled) secondary.Apply((startFrame + frame) / (float)fps);
+                // Explicit samples run after Update; refresh head axes before the single-frame render.
+                if (characterRendering) characterRendering.UpdateRendererList();
                 yield return new WaitForEndOfFrame();
                 // Two fixed-pose requests initialize first-frame depth/GBuffer resources before readback.
                 if (frame == 0)

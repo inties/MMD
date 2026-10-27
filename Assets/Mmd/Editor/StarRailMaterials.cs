@@ -1,0 +1,134 @@
+// Binds the local MMD material layout to the pinned official StarRail NPR Shader package.
+using System.IO;
+using System.Linq;
+using HSR.NPRShader;
+using UnityEditor;
+using UnityEditor.Presets;
+using UnityEngine;
+using UnityEngine.Rendering.Universal;
+
+namespace MmdStudio.Editor
+{
+    public static class StarRailMaterials
+    {
+        const string Package = "Packages/com.stalomeow.star-rail-npr-shader/";
+        const string ShaderRoot = "Honkai Star Rail/Character/";
+
+        public static string ShaderName(WorkBuilder.MaterialInfo info) => ShaderRoot +
+            (info.name == "目影" ? "EyeShadow" : info.name == "发" ? "Hair" :
+             info.texture.Contains("Face") || info.name == "表情" ? "Face" : "Body");
+
+        // Official presets distinguish linear data maps from the sRGB color ramps.
+        static Texture2D Map(string directory, string name, string preset)
+        {
+            var path = directory + "/" + name + ".tga";
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            AssetDatabase.LoadAssetAtPath<Preset>(Package + "Presets/" + preset + ".preset").ApplyTo(importer);
+            importer.SaveAndReimport();
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+        }
+
+        // The supplied model has no FaceMap: constants keep the face lit and mark only separate eye meshes.
+        static Texture2D NeutralFaceMap(string directory, bool eye)
+        {
+            var path = directory + (eye ? "/NeutralEyeMap.asset" : "/NeutralFaceMap.asset");
+            var map = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            if (map) return map;
+            map = new Texture2D(1, 1, TextureFormat.RGBA32, false, true) { name = eye ? "Neutral eye mask" : "Neutral face map", wrapMode = TextureWrapMode.Clamp };
+            map.SetPixel(0, 0, eye ? new Color(0.5f, 1, 0, 1) : new Color(0, 0, 0, 1));
+            map.Apply();
+            AssetDatabase.CreateAsset(map, path);
+            return map;
+        }
+
+        public static void Configure(Material material, WorkBuilder.MaterialInfo info, GameObject character, string output)
+        {
+            if (info.name == "目影")
+            {
+                material.SetColor("_Color", new Color(0.94f, 0.92f, 0.96f, 1));
+                return;
+            }
+            var path = info.texture.Replace("UnityProject/", "");
+            material.SetTexture("_MainTex", AssetDatabase.LoadAssetAtPath<Texture2D>(path));
+            material.SetColor("_Color", new Color(info.color[0], info.color[1], info.color[2], info.color[3]));
+            material.SetFloat("_Model", 1);
+            material.EnableKeyword("_MODEL_MMD");
+            material.DisableKeyword("_MODEL_GAME");
+            material.SetFloat("_AlphaTest", 1);
+            material.SetFloat("_AlphaTestThreshold", 0.4f);
+            material.EnableKeyword("_ALPHATEST_ON");
+            material.SetFloat("_EmissionIntensity", 0);
+            material.SetFloat("_OutlineNormal", 1);
+            material.EnableKeyword("_OUTLINENORMAL_NORMAL");
+            material.DisableKeyword("_OUTLINENORMAL_TANGENT");
+            material.SetFloat("_OutlineZOffset", -0.00001f);
+            bool face = material.shader.name.EndsWith("/Face");
+            // FBX mesh transforms contain the centimeter conversion; cancel it for outline width only.
+            float meshScale = character.GetComponentInChildren<SkinnedMeshRenderer>().transform.lossyScale.x;
+            material.SetFloat("_OutlineWidth", face ? 0 : 0.8f / Mathf.Abs(meshScale));
+            for (int id = 0; id < 8; id++)
+            {
+                if (material.HasProperty("_OutlineColor" + id)) material.SetColor("_OutlineColor" + id, new Color(0.18f, 0.12f, 0.19f));
+                if (material.HasProperty("_SpecularIntensity" + id)) material.SetFloat("_SpecularIntensity" + id, info.name == "发" ? 0.45f : 0.25f);
+                if (material.HasProperty("_SpecularShininess" + id)) material.SetFloat("_SpecularShininess" + id, 60);
+                if (material.HasProperty("_SpecularRoughness" + id)) material.SetFloat("_SpecularRoughness" + id, 0.12f);
+            }
+            if (face)
+            {
+                bool eye = new[] { "白目", "瞳", "瞳高光", "睫", "眉", "二重" }.Contains(info.name);
+                material.SetTexture("_FaceMap", NeutralFaceMap(output, eye));
+                material.SetTexture("_ExpressionMap", Texture2D.blackTexture);
+                material.SetColor("_ShadowColor", new Color(0.92f, 0.84f, 0.84f));
+                material.SetFloat("_EyeAlwaysLit", 0.45f);
+                return;
+            }
+            string maps = Path.GetDirectoryName(Path.GetDirectoryName(path)).Replace('\\', '/') + "/Texture2D";
+            string part = info.name == "发" ? "Hair" : info.texture.Contains("Body2") ? "Body2" : "Body1";
+            material.SetTexture("_LightMap", Map(maps, "Avatar_Mar_7th_01_" + part + "_LightMap", "LightMap"));
+            string ramp = part == "Hair" ? "Hair" : "Body";
+            material.SetTexture("_RampMapCool", Map(maps, "Avatar_Mar_7th_01_" + ramp + "_Cool_Ramp", "RampTexture"));
+            material.SetTexture("_RampMapWarm", Map(maps, "Avatar_Mar_7th_01_" + ramp + "_Warm_Ramp", "RampTexture"));
+            if (part == "Body2") material.SetTexture("_StockingsMap", Map(maps, "Avatar_Mar_7th_01_Body2_Stockings", "StockingsRangeMap"));
+            material.SetFloat("_RimIntensity", 0.15f);
+            material.SetFloat("_RimIntensityAdditionalLight", 0.1f);
+        }
+
+        public static void ConfigureRenderer(UniversalRendererData data)
+        {
+            data.renderingMode = RenderingMode.Forward;
+            data.depthPrimingMode = DepthPrimingMode.Disabled;
+            var feature = data.rendererFeatures.OfType<StarRailRendererFeature>().FirstOrDefault();
+            if (!feature)
+            {
+                feature = ScriptableObject.CreateInstance<StarRailRendererFeature>();
+                feature.name = "Honkai Star Rail";
+                AssetDatabase.AddObjectToAsset(feature, data);
+                data.rendererFeatures.Add(feature);
+            }
+            var settings = new SerializedObject(feature);
+            settings.FindProperty("m_EnableSelfShadow").boolValue = false;
+            settings.FindProperty("m_EnableFrontHairShadow").boolValue = false;
+            settings.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(data);
+        }
+
+        // Choose the imported bone's local axes from its neutral orientation, independent of animation.
+        public static void ConfigureController(GameObject character, Animator animator)
+        {
+            var controller = character.GetComponent<StarRailCharacterRenderingController>() ?? character.AddComponent<StarRailCharacterRenderingController>();
+            controller.IsCastingShadow = false;
+            controller.RampCoolWarmMix = 0.7f;
+            var head = animator.GetBoneTransform(HumanBodyBones.Head);
+            var axes = new[] { head.forward, -head.forward, -head.right, head.right, head.up, -head.up };
+            int Axis(Vector3 direction) => Enumerable.Range(0, axes.Length).OrderByDescending(i => Vector3.Dot(axes[i], direction)).First();
+            var settings = new SerializedObject(controller);
+            settings.FindProperty("m_MMDHeadBone").objectReferenceValue = head;
+            settings.FindProperty("m_MMDHeadBoneForward").enumValueIndex = Axis(character.transform.forward);
+            settings.FindProperty("m_MMDHeadBoneUp").enumValueIndex = Axis(character.transform.up);
+            settings.FindProperty("m_MMDHeadBoneRight").enumValueIndex = Axis(character.transform.right);
+            settings.ApplyModifiedPropertiesWithoutUndo();
+            controller.UpdateRendererList();
+            Debug.Log("STARRAIL HEAD AXES: forward=" + Axis(character.transform.forward) + ", up=" + Axis(character.transform.up) + ", right=" + Axis(character.transform.right));
+        }
+    }
+}

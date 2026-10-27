@@ -1,0 +1,498 @@
+{
+  "feature": "03-character-starrail",
+  "reviewDate": "2026-10-27",
+  "overall": "passed",
+  "baselineCommit": "5541837e4c5fbdd68f3a439553db3c3aafc3c158",
+  "independentReview": {
+    "status": "passed",
+    "scope": "canonical integrated SSR10 scene",
+    "reviewer": "gpt-6-astra",
+    "result": "Canonical fixed-camera character integration and scene regression accepted; material separation, hair highlights, clean face/eyes and SSR10 scene appearance preserved. Dedicated shadow work remains features 04/05."
+  },
+  "isolatedReview": {
+    "status": "passed",
+    "reviewer": "gpt-6-astra",
+    "source": "Root reported fresh independent isolated review: no required feature03 fixes; FaceMap and shadows reserved for04/05."
+  },
+  "source": {
+    "repository": "https://github.com/stalomeow/StarRailNPRShader",
+    "commit": "bf44567f389834b8be5e3095e5ff507caa8764fb",
+    "version": "2.10.3",
+    "license": "GPL-3.0",
+    "description": "Pinned upstream fan-made StarRail NPR Shader package; not original game shader source.",
+    "unity": "2022.3.62f3",
+    "urp": "14.0.12",
+    "sourceSha256": {
+      "Assets/Mmd/Editor/StarRailMaterials.cs": "414b7de5dcf6240d98ca832affb1d2320482da32e6794c0a25e2544eae2d1fca",
+      "Assets/Mmd/Editor/StarRailMaterials.cs.meta": "b5bba57008fc11b4bc94f5c164f002d2d1e58daa10f0134b2a47e07fafcaa97d",
+      "Assets/Mmd/Editor/WorkBuilder.cs": "220409834227b1e1fe75def0eb49b3f54f790233eba31633ec9ab0beb3512282",
+      "Assets/Mmd/Runtime/WorkPlayback.cs": "d1fd7475752a3c7b6f402eca9ef9ac4fe4b81f74161cf1c2a71063214be397dc",
+      "Packages/manifest.json": "3a52ff0c9406a5f4ad79212aa9f22fef141c75954326389c74a0f56a109d450c",
+      "Packages/packages-lock.json": "44dc6ddc012a6fac9e6d386366004ead6d4cd157c02b819e6d5eae8a97d9007f"
+    }
+  },
+  "integration": {
+    "patch": "tmp/character03-canonical/canonical-integration.patch",
+    "originalPatchBoundary": "Applied only character hunks; ignored WorkPlayback whitespace and omitted already-present manifest final newline change.",
+    "protectedSceneSourceSha256": {
+      "Assets/Mmd/Editor/StageMaterials.cs": "58fb4c1b2e6e3c610fedd54fb46005debffaad5bad68024babbafe1e2cdc5a4d",
+      "Assets/Mmd/Runtime/ProceduralStarfield.shader": "762dc7b0e7feeaa7bbbf4cbf8b4093caaa4e782485bd8540ebf998866c2784a6",
+      "Assets/Mmd/ThirdParty/UnitySSReflectionURP/ScreenSpaceReflection.shader": "91bcc23a9711ef20db997844c32036c7e1d93724fcba16844234588b011ee495",
+      "Assets/Mmd/ThirdParty/UnitySSReflectionURP/ScreenSpaceReflection.hlsl": "5e8e7b450a20d0caeb90bf1b0fd4bc185d1fe877234af9443fc6d7ab5c0279cf",
+      "Assets/Mmd/ThirdParty/UnitySSReflectionURP/ScreenSpaceReflectionURP.cs": "fe751052cd4881f899843f6996d73395f9fbaf85f4ba99b6331fa07df9c44425",
+      "Assets/Mmd/ThirdParty/UnitySSReflectionURP/source.json": "305b5bcd017a27f034ee525801d1e4e8d57deae63bd3daa5c08e8a83efcdd007"
+    },
+    "sceneSourceUnchanged": true,
+    "headController": {
+      "forward": "Forward",
+      "up": "Up",
+      "right": "Right",
+      "samplingSync": "UpdateRendererList immediately after explicit Animator sampling and secondary-motion cache application"
+    },
+    "selfShadowEnabled": false,
+    "frontHairShadowEnabled": false,
+    "controllerCastingShadow": false
+  },
+  "materialMappings": [
+    {
+      "shader": "CharFace.shader",
+      "materials": [
+        "二重",
+        "白目",
+        "眉",
+        "睫",
+        "瞳",
+        "瞳高光"
+      ],
+      "textures": {
+        "_FaceMap": "Assets/LocalOnly/march7th-train/generated/NeutralEyeMap.asset",
+        "_MainTex": "Assets/LocalOnly/march7th-train/source/character/textures/Avatar_Mar_7th_00_Face_Color.png"
+      },
+      "keywords": [
+        "_ALPHATEST_ON",
+        "_MODEL_MMD",
+        "_OUTLINENORMAL_NORMAL"
+      ]
+    },
+    {
+      "shader": "CharBody.shader",
+      "materials": [
+        "体上",
+        "肌上"
+      ],
+      "textures": {
+        "_LightMap": "Assets/LocalOnly/march7th-train/source/character/Texture2D/Avatar_Mar_7th_01_Body1_LightMap.tga",
+        "_MainTex": "Assets/LocalOnly/march7th-train/source/character/textures/Avatar_Mar_7th_01_Body1_Color.png",
+        "_RampMapCool": "Assets/LocalOnly/march7th-train/source/character/Texture2D/Avatar_Mar_7th_01_Body_Cool_Ramp.tga",
+        "_RampMapWarm": "Assets/LocalOnly/march7th-train/source/character/Texture2D/Avatar_Mar_7th_01_Body_Warm_Ramp.tga"
+      },
+      "keywords": [
+        "_ALPHATEST_ON",
+        "_BACKFACEUV2_ON",
+        "_MODEL_MMD",
+        "_OUTLINENORMAL_NORMAL"
+      ]
+    },
+    {
+      "shader": "CharBody.shader",
+      "materials": [
+        "体下",
+        "肌下"
+      ],
+      "textures": {
+        "_LightMap": "Assets/LocalOnly/march7th-train/source/character/Texture2D/Avatar_Mar_7th_01_Body2_LightMap.tga",
+        "_MainTex": "Assets/LocalOnly/march7th-train/source/character/textures/Avatar_Mar_7th_01_Body2_Color.png",
+        "_RampMapCool": "Assets/LocalOnly/march7th-train/source/character/Texture2D/Avatar_Mar_7th_01_Body_Cool_Ramp.tga",
+        "_RampMapWarm": "Assets/LocalOnly/march7th-train/source/character/Texture2D/Avatar_Mar_7th_01_Body_Warm_Ramp.tga",
+        "_StockingsMap": "Assets/LocalOnly/march7th-train/source/character/Texture2D/Avatar_Mar_7th_01_Body2_Stockings.tga"
+      },
+      "keywords": [
+        "_ALPHATEST_ON",
+        "_BACKFACEUV2_ON",
+        "_MODEL_MMD",
+        "_OUTLINENORMAL_NORMAL"
+      ]
+    },
+    {
+      "shader": "CharHair.shader",
+      "materials": [
+        "发"
+      ],
+      "textures": {
+        "_LightMap": "Assets/LocalOnly/march7th-train/source/character/Texture2D/Avatar_Mar_7th_01_Hair_LightMap.tga",
+        "_MainTex": "Assets/LocalOnly/march7th-train/source/character/textures/Avatar_Mar_7th_01_Hair_Color.png",
+        "_RampMapCool": "Assets/LocalOnly/march7th-train/source/character/Texture2D/Avatar_Mar_7th_01_Hair_Cool_Ramp.tga",
+        "_RampMapWarm": "Assets/LocalOnly/march7th-train/source/character/Texture2D/Avatar_Mar_7th_01_Hair_Warm_Ramp.tga"
+      },
+      "keywords": [
+        "_ALPHATEST_ON",
+        "_MODEL_MMD",
+        "_OUTLINENORMAL_NORMAL"
+      ]
+    },
+    {
+      "shader": "CharFace.shader",
+      "materials": [
+        "口",
+        "舌",
+        "面",
+        "齿"
+      ],
+      "textures": {
+        "_FaceMap": "Assets/LocalOnly/march7th-train/generated/NeutralFaceMap.asset",
+        "_MainTex": "Assets/LocalOnly/march7th-train/source/character/textures/Avatar_Mar_7th_00_Face_Color.png"
+      },
+      "keywords": [
+        "_ALPHATEST_ON",
+        "_MODEL_MMD",
+        "_OUTLINENORMAL_NORMAL"
+      ]
+    },
+    {
+      "shader": "CharEyeShadow.shader",
+      "materials": [
+        "目影"
+      ],
+      "textures": {},
+      "keywords": []
+    },
+    {
+      "shader": "CharFace.shader",
+      "materials": [
+        "表情"
+      ],
+      "textures": {
+        "_FaceMap": "Assets/LocalOnly/march7th-train/generated/NeutralFaceMap.asset",
+        "_MainTex": "Assets/LocalOnly/march7th-train/source/character/textures/表情.png"
+      },
+      "keywords": [
+        "_ALPHATEST_ON",
+        "_MODEL_MMD",
+        "_OUTLINENORMAL_NORMAL"
+      ]
+    }
+  ],
+  "metadata": {
+    "Assets/LocalOnly/march7th-train/generated/NeutralEyeMap.asset.meta": {
+      "sha256": "1d190f253bdb5268f9f17cb1e13f8cb81d752275388357a4f8908aa33c1cabb7",
+      "guid": "9f323af37dd283c408329f8d188d9678"
+    },
+    "Assets/LocalOnly/march7th-train/generated/NeutralFaceMap.asset.meta": {
+      "sha256": "9f74ba64e91552d7bdd79f4cde8e16b393537a5027982c46fc18f2b712dc7cc7",
+      "guid": "940abb5a2154b0147a752550f471a8d9"
+    },
+    "Assets/LocalOnly/march7th-train/source/character/Texture2D/Avatar_Mar_7th_01_Body1_LightMap.tga.meta": {
+      "sha256": "a5216e87c4940d7f224f262dd212060e3a8df082f18973c7dfb1a8022fa0c9f1",
+      "guid": "723c70b13e1b9144fab0b0f96479b961",
+      "sRGBTexture": "0",
+      "enableMipMap": "0",
+      "textureFormat": "1",
+      "guidUnchangedFromBaseline": true
+    },
+    "Assets/LocalOnly/march7th-train/source/character/Texture2D/Avatar_Mar_7th_01_Body2_LightMap.tga.meta": {
+      "sha256": "8050954e6862e65d3a39acc7eaafe9da9626052d92a44df1b690a78186f3eced",
+      "guid": "6a79193112c960d448331ce03cc3dc9c",
+      "sRGBTexture": "0",
+      "enableMipMap": "0",
+      "textureFormat": "1",
+      "guidUnchangedFromBaseline": true
+    },
+    "Assets/LocalOnly/march7th-train/source/character/Texture2D/Avatar_Mar_7th_01_Body2_Stockings.tga.meta": {
+      "sha256": "eec31273afb1210fdbb9f0c43a7ed797972a21d1b67902ec1edd0d74733d9a35",
+      "guid": "9bcdb4bd7bc97344faae2b330f971f7e",
+      "sRGBTexture": "0",
+      "enableMipMap": "0",
+      "textureFormat": "1",
+      "guidUnchangedFromBaseline": true
+    },
+    "Assets/LocalOnly/march7th-train/source/character/Texture2D/Avatar_Mar_7th_01_Body_Cool_Ramp.tga.meta": {
+      "sha256": "8f10900629eedd37394ab9aea9e855fca74348a15b9e4acff6b3c5877477e84d",
+      "guid": "6b8c6be8d44aad14b922385012a2d85f",
+      "sRGBTexture": "1",
+      "enableMipMap": "0",
+      "textureFormat": "1",
+      "guidUnchangedFromBaseline": true
+    },
+    "Assets/LocalOnly/march7th-train/source/character/Texture2D/Avatar_Mar_7th_01_Body_Warm_Ramp.tga.meta": {
+      "sha256": "c8959e8363f5367d265d95345fec209604ac1e1ae7e6914e33f217f4f89fcd2e",
+      "guid": "92ec3c3d8b14a4847bd353360ff012a4",
+      "sRGBTexture": "1",
+      "enableMipMap": "0",
+      "textureFormat": "1",
+      "guidUnchangedFromBaseline": true
+    },
+    "Assets/LocalOnly/march7th-train/source/character/Texture2D/Avatar_Mar_7th_01_Hair_Cool_Ramp.tga.meta": {
+      "sha256": "c584c8901f033a74f3f4928e6db98349574e58e419b4f97de4346593991a8097",
+      "guid": "ae5643cf13fcfe145a3231d9628970c7",
+      "sRGBTexture": "1",
+      "enableMipMap": "0",
+      "textureFormat": "1",
+      "guidUnchangedFromBaseline": true
+    },
+    "Assets/LocalOnly/march7th-train/source/character/Texture2D/Avatar_Mar_7th_01_Hair_LightMap.tga.meta": {
+      "sha256": "16e33b96cb38aec6d7e9a226c194f2db1347593e05430549e54c157ff15cb4ba",
+      "guid": "17c2642b980a7c44dbbf7f00f0345ee6",
+      "sRGBTexture": "0",
+      "enableMipMap": "0",
+      "textureFormat": "1",
+      "guidUnchangedFromBaseline": true
+    },
+    "Assets/LocalOnly/march7th-train/source/character/Texture2D/Avatar_Mar_7th_01_Hair_Warm_Ramp.tga.meta": {
+      "sha256": "332a5cb5f5add1e978ebc725a1956f6271fb66489c677663bfd3ce5608a493a0",
+      "guid": "3e7e22c0dd59bc64890c12cb5f645f3f",
+      "sRGBTexture": "1",
+      "enableMipMap": "0",
+      "textureFormat": "1",
+      "guidUnchangedFromBaseline": true
+    },
+    "Assets/LocalOnly/march7th-train/source/character/textures/Avatar_Mar_7th_00_Face_Color.png.meta": {
+      "sha256": "d028418d37c264d78ac23702e3f7379dc2364db37c0f7663a9516d35f01fde49",
+      "guid": "3734e36221cd1c746a2fc0a6cb13ddf9",
+      "sRGBTexture": "1",
+      "enableMipMap": "0",
+      "textureFormat": "1",
+      "guidUnchangedFromBaseline": true
+    },
+    "Assets/LocalOnly/march7th-train/source/character/textures/Avatar_Mar_7th_01_Body1_Color.png.meta": {
+      "sha256": "15ee4733ee2fbbc40f035411b19a0794448c4a8e391713fc49a54af48b5b2e96",
+      "guid": "28a9e063640da3846aa7a909e7c5db4b",
+      "sRGBTexture": "1",
+      "enableMipMap": "0",
+      "textureFormat": "1",
+      "guidUnchangedFromBaseline": true
+    },
+    "Assets/LocalOnly/march7th-train/source/character/textures/Avatar_Mar_7th_01_Body2_Color.png.meta": {
+      "sha256": "6518368b57bfd6ffca2306dfcb0f36c84f3514bbed2b1651b4a402277830d7ca",
+      "guid": "6e4c83740d44ff2498ec0bc3693b5fe6",
+      "sRGBTexture": "1",
+      "enableMipMap": "0",
+      "textureFormat": "1",
+      "guidUnchangedFromBaseline": true
+    },
+    "Assets/LocalOnly/march7th-train/source/character/textures/Avatar_Mar_7th_01_Hair_Color.png.meta": {
+      "sha256": "5a49bacbc9b13c997a1aae9e526003c3b9e1a7002c91ac9978ac0ebdee82cff0",
+      "guid": "833cc77bc81439c4e9844d16d98dcebb",
+      "sRGBTexture": "1",
+      "enableMipMap": "0",
+      "textureFormat": "1",
+      "guidUnchangedFromBaseline": true
+    },
+    "Assets/LocalOnly/march7th-train/source/character/textures/表情.png.meta": {
+      "sha256": "202ad655770195a8cc2c69c64230a011aeadf9d1dc06bb6272d3879859de7bd9",
+      "guid": "f0085c84eed14a242a18640ee86da53e",
+      "sRGBTexture": "1",
+      "enableMipMap": "1",
+      "textureFormat": "1",
+      "guidUnchangedFromBaseline": true
+    }
+  },
+  "neutralPlaceholders": {
+    "NeutralEyeMap.asset": {
+      "sha256": "5ed2607ffe003f6554bce55e071b3a280da3d4512e20254a99687b7bc69ff17b",
+      "role": "constant placeholder, not original game SDF"
+    },
+    "NeutralFaceMap.asset": {
+      "sha256": "f0568c7d20334d88116e04b81fe130e8bc5c6b5373563a90af60bd95823d46b9",
+      "role": "constant placeholder, not original game SDF"
+    }
+  },
+  "automaticImportSettings": {
+    "fourUsedAlbedoPngMetas": "Pinned package texture importer sets mipmaps off and RGBA32; sRGB remains enabled, matching the independently reviewed isolated build.",
+    "unusedHairTgaMeta": "Restored to baseline after build; no persistent diff and not bound to any material.",
+    "GraphicsSettings": "Upstream build hook temporarily adds builtin shaders and removes them after build; no persistent semantic diff.",
+    "colorPresetSource": {
+      "preset": "Packages/com.stalomeow.star-rail-npr-shader/Presets/ColorTexture.preset",
+      "presetSha256": "2efb65adb24d60fe9b94b3f469c4b142104ae3c4f0bff489a4a1cb69c6af69b9",
+      "processor": "Packages/com.stalomeow.star-rail-npr-shader/Editor/AssetProcessors/TexturePostprocessor.cs",
+      "rule": "AssetProcessorGlobalSettings.ColorTextureProcessConfig: Avatar_*_Color*"
+    }
+  },
+  "captures": {
+    "full": {
+      "file": "after-full.png",
+      "source": "tmp/character03-canonical/after-full/000000.png",
+      "reportSha256": "673293cb1f0ab16dc00286d9147ed4a616d88b9c21a24843895216dc984e1e47",
+      "complete": true,
+      "frames": 1,
+      "startFrame": 1156,
+      "width": 2560,
+      "height": 1440,
+      "encodedFps": 30,
+      "cameraCallbacks": 3,
+      "sourceDuration": 38.5333366394043,
+      "elapsedSeconds": 0.9772402,
+      "recordingFramesPerSecond": 1.023289872848047,
+      "independentGpuMilliseconds": "unavailable",
+      "displayFramesPerSecond": "not measured",
+      "physicsEnabled": true,
+      "ssrEnabled": true,
+      "bloomIntensity": 0.2199999988079071,
+      "toneMapping": "Neutral",
+      "renderTargetGraphicsFormat": "R16G16B16A16_SFloat",
+      "pngReadbackSrgb": true,
+      "warmupRenderRequests": 2,
+      "physicsBones": 223,
+      "stageScale": 0.3499999940395355,
+      "cameraFieldOfView": 38.0,
+      "cameraPosition": {
+        "x": 0.0,
+        "y": 1.100000023841858,
+        "z": 3.299999952316284
+      },
+      "cameraEulerAngles": {
+        "x": 3.4682300090789795,
+        "y": 180.0,
+        "z": 0.0
+      }
+    },
+    "face": {
+      "file": "after-face.png",
+      "source": "tmp/character03-canonical/after-face/000000.png",
+      "reportSha256": "6ca04e933271b7d2989376f3292bf252b697cf032f3d72c17f356e4a3ae58c25",
+      "complete": true,
+      "frames": 1,
+      "startFrame": 1156,
+      "width": 2560,
+      "height": 1440,
+      "encodedFps": 30,
+      "cameraCallbacks": 3,
+      "sourceDuration": 38.5333366394043,
+      "elapsedSeconds": 1.1305828,
+      "recordingFramesPerSecond": 0.8844995696025094,
+      "independentGpuMilliseconds": "unavailable",
+      "displayFramesPerSecond": "not measured",
+      "physicsEnabled": true,
+      "ssrEnabled": true,
+      "bloomIntensity": 0.2199999988079071,
+      "toneMapping": "Neutral",
+      "renderTargetGraphicsFormat": "R16G16B16A16_SFloat",
+      "pngReadbackSrgb": true,
+      "warmupRenderRequests": 2,
+      "physicsBones": 223,
+      "stageScale": 0.3499999940395355,
+      "cameraFieldOfView": 38.0,
+      "cameraPosition": {
+        "x": 0.2800000011920929,
+        "y": 1.4900000095367432,
+        "z": 0.44999998807907104
+      },
+      "cameraEulerAngles": {
+        "x": 0.0,
+        "y": 180.0,
+        "z": 0.0
+      }
+    }
+  },
+  "png": {
+    "after-face.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "1e34c92c964a4bd596ccff38dc1b5ba1984f1ba659d97f4e484fbdeb39b505af"
+    },
+    "after-full.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "7f0ac1263ac24c32d16717fb658abc3a328b5d249fb9abd2c461dd0a758f8319"
+    },
+    "before-face.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "6bc7f190722ee7b8b1f64c75453ab8b496af5513830e529c9a4f7982ce02b973"
+    },
+    "before-full.png": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "e33ded42fe2b58227bf9610346d0bf9784b2ab0c38a07c018c4dcefad1c0de89"
+    },
+    "comparison.png": {
+      "width": 2560,
+      "height": 1512,
+      "sha256": "090c6293a19ea0e7175928e6fa264e2d97fcbd88d860f7272a37f30e8fd1f8fc"
+    }
+  },
+  "verification": {
+    "buildReturnCode": 0,
+    "buildLog": "tmp/character03-canonical/build.log",
+    "buildLogSha256": "86b39d6838b65b92ebc3d74510bfccd2cafe7493c8e1bac8616e6bfd33c475e9",
+    "compilerOrShaderErrors": false,
+    "captureProcessExitCodes": {
+      "full": 0,
+      "face": 0
+    },
+    "beforeMatchesAccepted02After": true,
+    "camerasMatchAccepted02": true,
+    "allCapturesComplete": true,
+    "jointPose": {
+      "frames": 1157,
+      "maxKneeErrorDegrees": 0.002197265625,
+      "maxElbowErrorDegrees": 3.243621826171875,
+      "minimumShoeHeight": 0.0015611700946465135,
+      "frame300": {
+        "frame": 300,
+        "leftKnee": 162.12791442871094,
+        "rightKnee": 128.79415893554688,
+        "leftElbow": 178.41737365722656,
+        "rightElbow": 178.87326049804688
+      },
+      "frame300ShoeHeight": 0.04170248657464981
+    },
+    "physics": {
+      "frames": 1157,
+      "physicsBones": 223,
+      "samples": [
+        {
+          "frame": 0,
+          "hairMaxMeters": 0.049141015857458115,
+          "skirtMaxMeters": 0.1552771031856537,
+          "bodyMaxMeters": 0.0
+        },
+        {
+          "frame": 80,
+          "hairMaxMeters": 0.09558933973312378,
+          "skirtMaxMeters": 0.1577291637659073,
+          "bodyMaxMeters": 0.0
+        },
+        {
+          "frame": 270,
+          "hairMaxMeters": 0.07458266615867615,
+          "skirtMaxMeters": 0.0808025375008583,
+          "bodyMaxMeters": 0.0
+        },
+        {
+          "frame": 500,
+          "hairMaxMeters": 0.04056308791041374,
+          "skirtMaxMeters": 0.1151660680770874,
+          "bodyMaxMeters": 0.0
+        },
+        {
+          "frame": 800,
+          "hairMaxMeters": 0.0940757617354393,
+          "skirtMaxMeters": 0.16282011568546295,
+          "bodyMaxMeters": 0.0
+        },
+        {
+          "frame": 1000,
+          "hairMaxMeters": 0.116444893181324,
+          "skirtMaxMeters": 0.25070899724960327,
+          "bodyMaxMeters": 0.0
+        },
+        {
+          "frame": 1156,
+          "hairMaxMeters": 0.0711926519870758,
+          "skirtMaxMeters": 0.2306833416223526,
+          "bodyMaxMeters": 0.0
+        }
+      ]
+    },
+    "selfReview": "Full and face originals inspected: natural standing pose and silhouette preserved; no missing/magenta materials or visibly broken eyes; scene SSR10 floor structure remains visible. Independent canonical Astra review passed.",
+    "trackedCharacterTextureGuidsUnchanged": true,
+    "trackedTextureGuidChecks": 13,
+    "gitDiffCheckPassed": true
+  },
+  "boundaries": [
+    "No source FaceMap supplied: procedural neutral face/eye constants, not recovered game SDF; face-shadow work remains05.",
+    "Dedicated self/front-hair shadows remain disabled for04/05.",
+    "Local inspection only; source assets and derived captures have no assumed upload/public/redistribution permission.",
+    "comparison.png is a labeled half-size preview; use original PNGs for pixel inspection."
+  ]
+}
