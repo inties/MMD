@@ -1,4 +1,4 @@
-// Binds the local MMD material layout to the pinned official StarRail NPR Shader package.
+// Binds the local MMD material layout to the pinned StarRail NPR Shader package.
 using System.IO;
 using System.Linq;
 using HSR.NPRShader;
@@ -39,17 +39,17 @@ namespace MmdStudio.Editor
             EditorUtility.SetDirty(mesh);
         }
 
-        // Official presets distinguish linear data maps from the sRGB color ramps.
-        static Texture2D Map(string directory, string name, string preset)
+        // Package presets distinguish linear data maps from the sRGB color ramps.
+        static Texture2D Map(string directory, string name, string preset, string extension = ".tga")
         {
-            var path = directory + "/" + name + ".tga";
+            var path = directory + "/" + name + extension;
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
             AssetDatabase.LoadAssetAtPath<Preset>(Package + "Presets/" + preset + ".preset").ApplyTo(importer);
             importer.SaveAndReimport();
             return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
         }
 
-        // The supplied model has no FaceMap: constants keep the face lit and mark only separate eye meshes.
+        // Separate MMD eye and mouth meshes use atlas islands outside the face SDF.
         static Texture2D NeutralFaceMap(string directory, bool eye)
         {
             var path = directory + (eye ? "/NeutralEyeMap.asset" : "/NeutralFaceMap.asset");
@@ -70,6 +70,7 @@ namespace MmdStudio.Editor
                 return;
             }
             var path = info.texture.Replace("UnityProject/", "");
+            string maps = Path.GetDirectoryName(Path.GetDirectoryName(path)).Replace('\\', '/') + "/Texture2D";
             material.SetTexture("_MainTex", AssetDatabase.LoadAssetAtPath<Texture2D>(path));
             material.SetColor("_Color", new Color(info.color[0], info.color[1], info.color[2], info.color[3]));
             if (info.name.StartsWith("肌")) material.SetColor("_Color", new Color(1, 0.98f, 0.96f));
@@ -91,23 +92,27 @@ namespace MmdStudio.Editor
             for (int id = 0; id < 8; id++)
             {
                 if (material.HasProperty("_OutlineColor" + id)) material.SetColor("_OutlineColor" + id, new Color(0.18f, 0.12f, 0.19f));
-                if (material.HasProperty("_SpecularIntensity" + id)) material.SetFloat("_SpecularIntensity" + id, info.name == "发" ? 0.65f : 0.25f);
-                if (material.HasProperty("_SpecularShininess" + id)) material.SetFloat("_SpecularShininess" + id, info.name == "发" ? 20 : 60);
-                if (material.HasProperty("_SpecularRoughness" + id)) material.SetFloat("_SpecularRoughness" + id, info.name == "发" ? 0.04f : 0.12f);
             }
             if (face)
             {
                 bool eye = new[] { "白目", "瞳", "瞳高光", "睫", "眉", "二重" }.Contains(info.name);
-                material.SetTexture("_FaceMap", NeutralFaceMap(output, eye));
+                material.SetTexture("_FaceMap", info.name == "面"
+                    ? Map(maps, "W_160_Maid_FaceMap_00", "FaceMap", ".png")
+                    : NeutralFaceMap(output, eye));
                 material.SetTexture("_ExpressionMap", Texture2D.blackTexture);
-                material.SetColor("_Color", new Color(1, 0.99f, 0.98f));
-                material.SetColor("_ShadowColor", new Color(0.96f, 0.93f, 0.94f));
-                material.SetFloat("_EyeAlwaysLit", 0.45f);
-                material.SetFloat("_HairShadowDistance", 0.02f);
+                material.SetColor("_Color", Color.white);
+                material.SetColor("_ShadowColor", new Color(0.93f, 0.80f, 0.85f));
+                if (info.texture.Contains("Face"))
+                {
+                    material.SetTexture("_MainTex", Map(maps, "Avatar_Mar_7th_00_Face_Color", "ColorTexture", ".png"));
+                    // This color map stores eye emission in alpha, not surface transparency.
+                    material.SetFloat("_AlphaTest", 0);
+                    material.DisableKeyword("_ALPHATEST_ON");
+                    material.SetFloat("_EmissionIntensity", 0.3f);
+                }
                 material.SetFloat("_MaxEyeHairDistance", 0.025f);
                 return;
             }
-            string maps = Path.GetDirectoryName(Path.GetDirectoryName(path)).Replace('\\', '/') + "/Texture2D";
             string part = info.name == "发" ? "Hair" : info.texture.Contains("Body2") ? "Body2" : "Body1";
             material.SetTexture("_LightMap", Map(maps, "Avatar_Mar_7th_01_" + part + "_LightMap", "LightMap"));
             string ramp = part == "Hair" ? "Hair" : "Body";

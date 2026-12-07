@@ -1,7 +1,29 @@
 {
   "feature": "02-scene-lighting",
   "reviewDate": "2026-10-27",
-  "overall": "passed",
+  "overall": "rejected",
+  "userReview": {
+    "status": "reopened",
+    "date": "2026-10-27",
+    "reason": "Large parts of the background are gray-white. Restore the major light-dark and material color relationships against actual game screenshots before refining small details.",
+    "historicalCaptureSet": "ssr10-filtered",
+    "referenceImages": [
+      {
+        "file": "reference-rear.jpg",
+        "page": "https://forum.gamer.com.tw/C.php?bsn=72822&snA=1984",
+        "image": "https://truth.bahamut.com.tw/s01/202305/f352178679da1767615c752659dd4702.JPG",
+        "scope": "Actual rear-carriage game screenshot: dark wall, stairs, curved counter, red sofa and light floor"
+      },
+      {
+        "file": "reference-lounge.jpg",
+        "page": "https://www.miyoushe.com/sr/article/48988129",
+        "image": "https://upload-bbs.miyoushe.com/upload/2024/02/08/380661997/78a37cf011fe733bf4a79beb7e87f37f_3424428744238033754.jpg?x-oss-process=image%2Fresize%2Cs_600%2Fquality%2Cq_80%2Fauto-orient%2C0%2Finterlace%2C1%2Fformat%2Cjpg",
+        "scope": "Actual rear-carriage game screenshot: dark blue wall, warm lamps, saturated sofa and visible floor reflections"
+      }
+    ],
+    "priority": "Correct broad tones and color separation in parallel with character rendering; defer fine facial and reflection details.",
+    "nextGate": "New fixed-camera before/after renders and an independent GPT Astra review against the game references. Previous functional SSR/Bloom checks do not establish visual acceptance."
+  },
   "independentReviewer": "gpt-6-astra",
   "acceptedCaptureSet": "ssr10-filtered",
   "baselineCommit": "a358f64d244d10362717412d6a8aeef01ca46053",

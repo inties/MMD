@@ -178,6 +178,40 @@ namespace MmdStudio.Editor
             }
         }
 
+        // Attach interaction without rebuilding the calibrated scene or its materials.
+        public static void ConfigureInteraction(GameObject character, GameObject stage)
+        {
+            var animator = character.GetComponent<Animator>();
+            var collision = stage.GetComponent<TrainCollisionRig>() ?? stage.AddComponent<TrainCollisionRig>();
+            collision.Build();
+            var movement = character.GetComponent<CharacterMovementConstraint>();
+            if (!movement)
+            {
+                movement = character.AddComponent<CharacterMovementConstraint>();
+                movement.ConfigureCapsule();
+            }
+            var contact = character.GetComponent<SupportFootContact>() ?? character.AddComponent<SupportFootContact>();
+            contact.animator = animator;
+            contact.BindHumanoid();
+            animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            var motion = CharacterMotionSetup.Configure(animator, movement);
+            var secondary = character.GetComponent<RealtimeSecondaryMotion>() ?? character.AddComponent<RealtimeSecondaryMotion>();
+            secondary.animator = animator;
+            secondary.baked = character.GetComponent<BakedSecondaryMotion>();
+            var face = character.GetComponent<NaturalFaceMotion>();
+            if (!face)
+            {
+                face = character.AddComponent<NaturalFaceMotion>();
+                face.smileWeight = 18;
+                face.browWeight = 8;
+                face.gazeDegrees = new Vector2(8, 4);
+            }
+            face.animator = animator;
+            face.Rebind();
+            foreach (var component in new Component[] { animator, collision, movement, contact, motion, secondary, face })
+                EditorUtility.SetDirty(component);
+        }
+
         public static void Prepare()
         {
             var repository = Directory.GetParent(Application.dataPath).Parent.FullName;
@@ -244,6 +278,7 @@ namespace MmdStudio.Editor
                 secondary.cache = AssetDatabase.LoadAssetAtPath<TextAsset>(Asset(work.physics.cache));
                 if (!secondary.cache) throw new FileNotFoundException("Bake PMX physics before building", work.physics.cache);
             }
+            if (work.id == "march7th-train") ConfigureInteraction(character, stage);
             var camera = new GameObject("Main Camera").AddComponent<Camera>();
             camera.tag = "MainCamera";
             camera.transform.position = work.cameraPosition;
@@ -274,7 +309,16 @@ namespace MmdStudio.Editor
             RenderSettings.ambientSkyColor = new Color(0.43f, 0.43f, 0.44f);
             RenderSettings.ambientEquatorColor = new Color(0.32f, 0.30f, 0.28f);
             RenderSettings.ambientGroundColor = new Color(0.17f, 0.15f, 0.13f);
-            // Scene-only bounce and ceiling lights leave the toon character under its existing key light.
+            // A weak character fill keeps unlit areas readable without replacing the key's face shadow.
+            var characterFill = new GameObject("Character fill").AddComponent<Light>();
+            characterFill.type = LightType.Directional;
+            characterFill.transform.rotation = Quaternion.Euler(45, 180, 0);
+            characterFill.color = new Color(0.82f, 0.88f, 1);
+            characterFill.intensity = 0.12f;
+            characterFill.cullingMask = 1 << 8;
+            characterFill.shadows = LightShadows.None;
+            characterFill.GetUniversalAdditionalLightData().renderingLayers = 2;
+            // Room fills stay on the environment layer; the selected ceiling light also drives the NPR key.
             foreach (float yaw in new[] { 120f, 180f })
             {
                 var bounce = new GameObject("Interior bounce " + yaw).AddComponent<Light>();
@@ -297,6 +341,13 @@ namespace MmdStudio.Editor
                 interior.shadows = depth == 0.4f || depth == -5f ? LightShadows.Soft : LightShadows.None;
                 interior.shadowBias = 0.05f;
                 interior.shadowNormalBias = 0.2f;
+                if (depth == 0.4f)
+                {
+                    var characterKey = light.gameObject.AddComponent<CharacterKeyLight>();
+                    characterKey.source = interior;
+                    characterKey.subject = animator.GetBoneTransform(HumanBodyBones.Head);
+                    characterKey.ApplyLighting();
+                }
             }
             var player = new GameObject("Work playback").AddComponent<WorkPlayback>();
             player.animator = animator;

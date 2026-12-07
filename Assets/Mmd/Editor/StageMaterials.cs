@@ -101,7 +101,7 @@ namespace MmdStudio.Editor
                 // Luminous panels retain their painted gradient without receiving the nearby fixture lights twice.
                 material.shader = Shader.Find("Universal Render Pipeline/Unlit");
                 material.shaderKeywords = new string[0];
-                material.SetColor("_BaseColor", new Color(1.35f, 1.25f, 1.15f));
+                material.SetColor("_BaseColor", new Color(1.35f, 1.35f, 1.4f));
                 material.SetFloat("_Cull", 0);
                 material.SetShaderPassEnabled("ShadowCaster", false);
                 return;
@@ -126,7 +126,7 @@ namespace MmdStudio.Editor
             if (stem.EndsWith("Tex_0008"))
             {
                 material.SetColor("_BaseColor", new Color(1.12f, 1.06f, 0.91f));
-                material.SetFloat("_Smoothness", 0.76f);
+                material.SetFloat("_Smoothness", 0.94f);
                 material.SetFloat("_SpecularHighlights", 0);
                 material.EnableKeyword("_SPECULARHIGHLIGHTS_OFF");
             }
@@ -179,16 +179,19 @@ namespace MmdStudio.Editor
             // StarRail's curve and bloom run together before URP's remaining post effects.
             if (!profile.TryGet<CustomBloom>(out var hsrBloom)) { hsrBloom = profile.Add<CustomBloom>(); AssetDatabase.AddObjectToAsset(hsrBloom, profile); }
             hsrBloom.active = true;
-            hsrBloom.Intensity.Override(0.35f); hsrBloom.Threshold.Override(0.8f);
+            hsrBloom.Intensity.Override(0.5f); hsrBloom.Threshold.Override(0.9f);
             hsrBloom.CharactersOnly.Override(false);
+            hsrBloom.BlurFirstRTWidth.Override(240); hsrBloom.BlurFirstRTHeight.Override(135);
+            hsrBloom.KernelSize1.Override(6); hsrBloom.KernelSize2.Override(8);
+            hsrBloom.KernelSize3.Override(12); hsrBloom.KernelSize4.Override(20);
             if (!profile.TryGet<CustomTonemapping>(out var hsrTone)) { hsrTone = profile.Add<CustomTonemapping>(); AssetDatabase.AddObjectToAsset(hsrTone, profile); }
             hsrTone.active = true; hsrTone.Mode.Override(CustomTonemappingMode.ACES);
             if (!profile.TryGet<ScreenSpaceReflection>(out var ssr)) { ssr = profile.Add<ScreenSpaceReflection>(); AssetDatabase.AddObjectToAsset(ssr, profile); }
             ssr.state.Override(ScreenSpaceReflection.State.Enabled);
             ssr.algorithm.Override(ScreenSpaceReflection.Algorithm.Approximation);
-            ssr.minSmoothness.Override(0.4f); ssr.fadeSmoothness.Override(0.7f);
-            ssr.edgeFade.Override(0.15f); ssr.thickness.Override(0.12f);
-            ssr.quality.Override(ScreenSpaceReflection.Quality.Custom); ssr.maxStep.Override(96);
+            ssr.minSmoothness.Override(0.85f); ssr.fadeSmoothness.Override(1.0f);
+            ssr.edgeFade.Override(0.12f); ssr.thickness.Override(0.12f);
+            ssr.quality.Override(ScreenSpaceReflection.Quality.Custom); ssr.maxStep.Override(128);
             volume.sharedProfile = profile;
             EditorUtility.SetDirty(profile);
             var probe = new GameObject("Interior reflections").AddComponent<ReflectionProbe>();

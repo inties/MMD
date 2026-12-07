@@ -1,10 +1,49 @@
 {
   "feature": "03-character-starrail",
   "reviewDate": "2026-10-27",
-  "overall": "passed",
+  "overall": "rejected",
+  "userReview": {
+    "status": "rejected",
+    "date": "2026-10-27",
+    "reason": "The character remains visibly different from March 7th in the game. Shader binding and a successful render do not establish visual acceptance.",
+    "previousCommit": "9842d84ec85cf4307388a6696b594fa460301b91",
+    "gameReferences": [
+      {
+        "file": "reference-carriage.jpg",
+        "page": "https://blog.livedoor.jp/rio_okada/archives/87334441.html",
+        "image": "https://livedoor.blogimg.jp/rio_okada/imgs/3/3/33fd6838.jpg",
+        "sha256": "78d6a860bf38a04dad41cce20236813917b85f44fa287be543fe063c9f2b91e0",
+        "type": "Actual game screenshot in the same Parlor Car, default outfit",
+        "scope": "Hair, face, eyes, character lighting and relation to the carriage; not an outfit material reference"
+      },
+      {
+        "file": "reference-face.jpg",
+        "page": "https://www.hoyolab.com/article/22465793",
+        "image": "https://upload-os-bbs.hoyolab.com/upload/2023/10/21/331547786/f5373610e12391cf87f264c16fca60af_5944189106374282805.jpg",
+        "sha256": "932dd745a77bcb0131c35d91524538c06591fae7f0b8f2c4e452525eaeecf02b",
+        "type": "Actual game indoor closeup, same Nascent Spring outfit; exact location not verified",
+        "scope": "Face, hair, eyes and outfit shading structure; different lighting and expression, not exact pixel color matching"
+      },
+      {
+        "file": "reference-full.png",
+        "page": "https://bb.zlb.ink/t/topic/7393",
+        "image": "https://bb.zlb.ink/uploads/default/original/2X/8/8c6054ad95e7263071648292b274774e616edad0.png",
+        "sha256": "ade0d80696dfb0aeca7789fb71d6a7442145403c5c950fde1116452ea471e865",
+        "type": "Game character menu screenshot, same Nascent Spring outfit",
+        "scope": "Whole-character material and light-dark relationships; menu lighting differs from the carriage"
+      }
+    ],
+    "confirmedIntegrationProblems": [
+      "FBX centimeter conversion produces renderer lossyScale 100, which upstream interprets as physical character scale when writing _ModelScale.",
+      "Face and eye masks are constants and do not preserve the required face shading and eye-region semantics.",
+      "Body material IDs use uniform specular parameters instead of independently calibrated skin, fabric, metal and stocking responses."
+    ],
+    "nextGate": "Correct character units and material semantics, compare against same-outfit game references, then obtain a fresh independent Astra visual review.",
+    "dependentFeatures": "04 body shadows and 05 face shadows are frozen pending correction of the character foundation."
+  },
   "baselineCommit": "5541837e4c5fbdd68f3a439553db3c3aafc3c158",
   "independentReview": {
-    "status": "passed",
+    "status": "superseded-by-user-rejection",
     "scope": "canonical integrated SSR10 scene",
     "reviewer": "gpt-6-astra",
     "result": "Canonical fixed-camera character integration and scene regression accepted; material separation, hair highlights, clean face/eyes and SSR10 scene appearance preserved. Dedicated shadow work remains features 04/05."

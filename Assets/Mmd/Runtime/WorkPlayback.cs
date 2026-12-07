@@ -18,9 +18,77 @@ namespace MmdStudio
         public int width = 1920, height = 1080, fps = 30;
         public string outputDirectory;
         int renderedFrames;
+        bool interactive, looking;
+        Pose initialCameraPose;
+        float moveSpeed = 2f;
 
         void OnEnable() => RenderPipelineManager.endCameraRendering += CameraFinished;
-        void OnDisable() => RenderPipelineManager.endCameraRendering -= CameraFinished;
+        void OnDisable()
+        {
+            RenderPipelineManager.endCameraRendering -= CameraFinished;
+            ReleaseCameraCursor();
+        }
+
+        void OnApplicationFocus(bool focused)
+        {
+            if (!focused) ReleaseCameraCursor();
+        }
+
+        void ReleaseCameraCursor()
+        {
+            if (!looking) return;
+            looking = false;
+            Cursor.lockState = CursorLockMode.None;
+        }
+
+        void Update()
+        {
+            if (!interactive) return;
+
+            // The motion component owns its controller; keep legacy dance looping for old scenes.
+            var motion = animator.GetComponent<CharacterMotionStateMachine>();
+            if ((!motion || !motion.IsDrivingAnimation) && animator.isInitialized && !animator.IsInTransition(0))
+            {
+                var state = animator.GetCurrentAnimatorStateInfo(0);
+                if (state.IsName("Source motion") && state.normalizedTime >= 1f)
+                    animator.Play(state.fullPathHash, 0, Mathf.Repeat(state.normalizedTime, 1f));
+            }
+
+            if (Application.isFocused) UpdateCamera();
+        }
+
+        void UpdateCamera()
+        {
+            var cameraTransform = outputCamera.transform;
+            if (Input.GetKeyDown(KeyCode.F))
+            {
+                cameraTransform.SetPositionAndRotation(initialCameraPose.position, initialCameraPose.rotation);
+                return;
+            }
+
+            if (Input.GetMouseButtonDown(1))
+            {
+                looking = true;
+                Cursor.lockState = CursorLockMode.Locked;
+            }
+            if (!Input.GetMouseButton(1) || Cursor.lockState != CursorLockMode.Locked) ReleaseCameraCursor();
+            if (!looking) return;
+
+            var angles = cameraTransform.eulerAngles;
+            float pitch = Mathf.Clamp(Mathf.DeltaAngle(0, angles.x) - Input.GetAxisRaw("Mouse Y") * 2f, -89f, 89f);
+            float yaw = angles.y + Input.GetAxisRaw("Mouse X") * 2f;
+            cameraTransform.rotation = Quaternion.Euler(pitch, yaw, 0);
+
+            var movement = cameraTransform.forward * KeyDirection(KeyCode.W, KeyCode.S)
+                + cameraTransform.right * KeyDirection(KeyCode.D, KeyCode.A)
+                + Vector3.up * KeyDirection(KeyCode.E, KeyCode.Q);
+            moveSpeed = Mathf.Clamp(moveSpeed * Mathf.Pow(1.2f, Input.mouseScrollDelta.y), 0.25f, 16f);
+            float speed = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift) ? moveSpeed * 3f : moveSpeed;
+            cameraTransform.position += Vector3.ClampMagnitude(movement, 1f) * (speed * Time.unscaledDeltaTime);
+        }
+
+        static int KeyDirection(KeyCode positive, KeyCode negative) => (Input.GetKey(positive) ? 1 : 0) - (Input.GetKey(negative) ? 1 : 0);
+
         void CameraFinished(ScriptableRenderContext context, Camera camera)
         {
             if (camera == outputCamera) renderedFrames++;
@@ -31,7 +99,13 @@ namespace MmdStudio
         {
             Application.runInBackground = true;
             var arguments = Environment.GetCommandLineArgs();
-            if (Array.IndexOf(arguments, "--capture") < 0) yield break;
+            if (Array.IndexOf(arguments, "--capture") < 0)
+            {
+                var cameraTransform = outputCamera.transform;
+                initialCameraPose = new Pose(cameraTransform.position, cameraTransform.rotation);
+                interactive = true;
+                yield break;
+            }
             bool ssrEnabled = Array.IndexOf(arguments, "--ssr-off") < 0;
             foreach (var volume in FindObjectsOfType<Volume>())
                 if (volume.sharedProfile.TryGet<ScreenSpaceReflection>(out var ssr)) ssr.state.Override(ssrEnabled ? ScreenSpaceReflection.State.Enabled : ScreenSpaceReflection.State.Disabled);

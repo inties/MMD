@@ -18,6 +18,8 @@ namespace MmdStudio
         int frames;
         float fps;
         bool capturing;
+        // The realtime owner also blocks explicit Apply calls while it controls secondary bones.
+        public bool Suspended { get; set; }
         public int BoneCount => bones == null ? 0 : bones.Length;
         public int FrameCount => frames;
         public string[] BoneNames => bones.Select(b => b.name).ToArray();
@@ -64,6 +66,7 @@ namespace MmdStudio
         // Interpolate ordinary playback, while capture samples the exact baked frame times.
         public void Apply(float time)
         {
+            if (Suspended) return;
             Load();
             float sample = Mathf.Clamp(time * fps, 0, frames - 1);
             int first = Mathf.FloorToInt(sample), second = Mathf.Min(first + 1, frames - 1);
