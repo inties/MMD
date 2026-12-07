@@ -436,10 +436,10 @@
       "bone": "RightHandPinky3"
     }
   ],
-  "stageScale": 0.5,
+  "stageScale": 1,
   "characterPosition": {
     "x": 0,
-    "y": 0.05,
+    "y": -0.004,
     "z": 0
   },
   "cameraPosition": {

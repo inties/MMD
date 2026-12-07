@@ -15,6 +15,9 @@
 | `works/` | 当前作品配置、来源与许可、候选验收记录，以及明确标注的历史作品说明 |
 | `UnityProject/` | Unity 工程、依赖锁与项目设置 |
 | `UnityProject/Assets/Mmd/` | 通用导入构建工具、播放器与固定版本 Shader |
+| `UnityProject/Assets/Mmd/Runtime/` | 表情、走跑状态机、移动接触与次级运动组件；由 WorkBuilder.ConfigureInteraction 统一挂接 |
+| `UnityProject/Assets/LocalOnly/march7th-train/locomotion/` | 固定来源的本地走跑素材、Humanoid 派生片段和交互控制器 |
+| `works/march7th-train/interaction-validation.md` | 正式场景交互验证、证据入口与剩余裙摆问题 |
 | `UnityProject/Assets/LocalOnly/` | 不入 Git 的受限原始素材和派生资产 |
 | `tools/`、`tools/blender/` | 本地资产转换、Unity 启动、录制和视频编码入口 |
 | `tools/vendor/` | 固定版本的转换依赖及许可 |

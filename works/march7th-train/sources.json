@@ -1,6 +1,32 @@
 {
   "assets": [
     {
+      "role": "character-face-sdf",
+      "path": "UnityProject/Assets/LocalOnly/march7th-train/source/character/Texture2D/W_160_Maid_FaceMap_00.png",
+      "sha256": "a7959d866c6b586bcd840e5b68735d34c7767fec5f27b2e5e9a246c8023120e8",
+      "bytes": 79757,
+      "credits": [
+        "miHoYo / HoYoverse",
+        "ChillyHub reference project"
+      ],
+      "sourceUrl": "https://github.com/ChillyHub/Unity_StarRail_CRP_Sample/blob/d88af8ef9c092fda787de3120db5b754343e42b1/Assets/Unity_StarRail_CRP_Sample/Characters/Mar_7th/Textures/W_160_Maid_FaceMap_00.png",
+      "license": "Local reference and model adaptation only; public repository access does not establish redistribution rights.",
+      "usage": "Alpha SDF and blue nose mask for the MMD face mesh; separate eye and mouth submeshes retain their existing masks. Imported with the pinned shader package FaceMap preset."
+    },
+    {
+      "role": "character-face-color",
+      "path": "UnityProject/Assets/LocalOnly/march7th-train/source/character/Texture2D/Avatar_Mar_7th_00_Face_Color.png",
+      "sha256": "a62a72feb30704d34f407642d9729ccf58b564ac4ccd960b669eaac997f672b0",
+      "bytes": 320054,
+      "credits": [
+        "miHoYo / HoYoverse",
+        "ChillyHub reference project"
+      ],
+      "sourceUrl": "https://github.com/ChillyHub/Unity_StarRail_CRP_Sample/blob/d88af8ef9c092fda787de3120db5b754343e42b1/Assets/Unity_StarRail_CRP_Sample/Characters/Mar_7th/Textures/Avatar_Mar_7th_00_Face_Color.png",
+      "license": "Local reference and model adaptation only; public repository access does not establish redistribution rights.",
+      "usage": "Face atlas with eye emission in alpha; imported with ColorTexture preset and alpha clipping disabled for the corresponding face materials. Original MMD texture remains in textures/."
+    },
+    {
       "role": "character",
       "path": "C:\\Users\\dengliyuan01\\Downloads\\Mar7th_by_给你柠檬椰果养乐多你会跟我玩吗_9e61a01fbd0739323b56b762210937ca.zip",
       "sha256": "81a8dd07b8df660c2aa85673223ba1a241c2731db76c13cc83cb47cb50ee41d8",
@@ -46,6 +72,51 @@
         "User-provided motion; original creator unspecified"
       ],
       "license": "User-provided local production input; redistribution not authorized."
+    },
+    {
+      "role": "locomotion-source-rig",
+      "path": "UnityProject/Assets/LocalOnly/march7th-train/locomotion/source/Fbx_Maid_Mar_7th.fbx",
+      "sha256": "94c2e2c297032bf558ebf2c0fea8dd04af1edb9ce4c4dde626e4238d7ec8ac93",
+      "bytes": 6573104,
+      "credits": [
+        "miHoYo / HoYoverse",
+        "ChillyHub reference project"
+      ],
+      "sourceUrl": "https://github.com/ChillyHub/Unity_StarRail_CRP_Sample/tree/d88af8ef9c092fda787de3120db5b754343e42b1",
+      "sourceCommit": "d88af8ef9c092fda787de3120db5b754343e42b1",
+      "sourceFile": "Fbx_Maid_Mar_7th.fbx",
+      "license": "Local verification only; no upload or redistribution. Repository GPL-3.0 does not establish separate character-animation redistribution rights.",
+      "usage": "Source rig and independent Generic curves sampled through the source Humanoid Avatar to generate local Walk/Run clips."
+    },
+    {
+      "role": "locomotion-source-animation",
+      "path": "UnityProject/Assets/LocalOnly/march7th-train/locomotion/source/Avatar_Maid_Adv_Ani_Walk.anim",
+      "sha256": "78d56add3b1b1e4facd683b8df1c1ce3e32d64ba2fe0bc3ebd9c88d401cc3960",
+      "bytes": 322368,
+      "credits": [
+        "miHoYo / HoYoverse",
+        "ChillyHub reference project"
+      ],
+      "sourceUrl": "https://github.com/ChillyHub/Unity_StarRail_CRP_Sample/tree/d88af8ef9c092fda787de3120db5b754343e42b1",
+      "sourceCommit": "d88af8ef9c092fda787de3120db5b754343e42b1",
+      "sourceFile": "Avatar_Maid_Adv_Ani_Walk.anim",
+      "license": "Local verification only; no upload or redistribution. Repository GPL-3.0 does not establish separate character-animation redistribution rights.",
+      "usage": "Source rig and independent Generic curves sampled through the source Humanoid Avatar to generate local Walk/Run clips."
+    },
+    {
+      "role": "locomotion-source-animation",
+      "path": "UnityProject/Assets/LocalOnly/march7th-train/locomotion/source/Avatar_Maid_Adv_Ani_Run.anim",
+      "sha256": "998f2ea334597f8e7996c969f8f325ee04c3102147f5c39f8451f2d5755b049c",
+      "bytes": 343287,
+      "credits": [
+        "miHoYo / HoYoverse",
+        "ChillyHub reference project"
+      ],
+      "sourceUrl": "https://github.com/ChillyHub/Unity_StarRail_CRP_Sample/tree/d88af8ef9c092fda787de3120db5b754343e42b1",
+      "sourceCommit": "d88af8ef9c092fda787de3120db5b754343e42b1",
+      "sourceFile": "Avatar_Maid_Adv_Ani_Run.anim",
+      "license": "Local verification only; no upload or redistribution. Repository GPL-3.0 does not establish separate character-animation redistribution rights.",
+      "usage": "Source rig and independent Generic curves sampled through the source Humanoid Avatar to generate local Walk/Run clips."
     }
   ],
   "restrictedLocalOnly": true,
@@ -77,7 +148,7 @@
     },
     {
       "path": "UnityProject/Assets/LocalOnly/march7th-train/generated/Work.unity",
-      "sha256": "d38cc2bd75c4c52c8bdcbb55b09bce5205d33b9d27f20bdd7206994b6f5fd894",
+      "sha256": "7448f81cadf17aac4bfa4e213c2bf334fc117000f2a34ad641fe1d1a4d655440",
       "guid": "9b8262ac4345c6b4bafe9333a6e50eac"
     },
     {
@@ -89,6 +160,26 @@
       "path": "UnityProject/Assets/LocalOnly/march7th-train/source/motion/export.json",
       "sha256": "5ea4aa17037eee023c2dbb8deb1433d038a8c4167746f4bcf8dc915a27d12ac2",
       "guid": "95bd000a908a27f4f806c5d4d4e5653a"
+    },
+    {
+      "path": "UnityProject/Assets/LocalOnly/march7th-train/locomotion/Walk.anim",
+      "sha256": "7d8a07b7f9671c1fdf35eb10a3fa37f519bebda0212372796b01d8f62d00d5d8",
+      "guid": "1ff533e0340819a459d315a95ba8e6e8"
+    },
+    {
+      "path": "UnityProject/Assets/LocalOnly/march7th-train/locomotion/Run.anim",
+      "sha256": "3a66e70174ded8f426614366153fe68e619e086455b05ffe54544c16db6f0982",
+      "guid": "5e37f9a1cf7e53d4397aef4f56bd0145"
+    },
+    {
+      "path": "UnityProject/Assets/LocalOnly/march7th-train/locomotion/Dance.anim",
+      "sha256": "f53ad65c62932907a1731153874faebd8c637f782df706674b1451223bb60c16",
+      "guid": "20e83cc0a7d56784eb8817cbb0e0a68b"
+    },
+    {
+      "path": "UnityProject/Assets/LocalOnly/march7th-train/locomotion/Locomotion.controller",
+      "sha256": "0b33fb87f1d961b9fd90514702ef317f59dd8887258b8f7e1d17a094c6514ad4",
+      "guid": "d04fb74be7d990b409a873bcd1929b55"
     }
   ],
   "physics": {
@@ -99,12 +190,27 @@
     "warmupFrames": 60,
     "substeps": 10,
     "solverIterations": 30,
-    "source": "PMX original rigid bodies, joints, collisions and physical material parameters; selected hair and cloth bones only"
+    "source": "PMX original rigid bodies, joints, collisions and physical material parameters; selected hair and cloth bones only",
+    "runtime": {
+      "component": "RealtimeSecondaryMotion",
+      "modePolicy": "Dance: original hair/skirt cache plus six realtime breast bones; Walk/Run: realtime; --capture: original pure-cache comparison.",
+      "hairBones": 46,
+      "skirtBones": 144,
+      "breastBones": 6,
+      "skirtHorizontalLinks": 144,
+      "walkRunValidation": {
+        "passed": false,
+        "maxBodyPenetrationMeters": 0.03740835189819336,
+        "maxHorizontalStrain": 2.1018869876861572,
+        "report": "UnityProject/tmp/locomotion/validation-real-walk-run.json"
+      }
+    }
   },
   "retargeting": {
     "reference": "FBX bind/rest skeleton; canonical straight limbs",
     "footIK": false,
-    "characterRootY": 0.05,
-    "validation": "Every source frame: knee/elbow angle error <= 5 degrees and shoe vertices above floor within 1 mm"
+    "characterRootY": -0.004,
+    "validation": "Every source frame: knee/elbow angle error <= 5 degrees and shoe vertices above floor within 1 mm",
+    "validationScope": "Historical import/capture validation. Interactive support-foot correction and secondary motion are covered by interaction-validation.md."
   }
 }

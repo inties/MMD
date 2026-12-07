@@ -23,4 +23,8 @@ metadata:
 - [[unity-force-anisotropy]]：质量设置的纹理采样覆盖与 PNG 颜色解码。
 - [[unity-starrail-rendering]]：当前 MMD 蒙皮渲染节点的单位，以及角色主光与顶棚阴影的分层。
 
+- [[unity-visible-feature-verification]]：正式入口的持久挂载与用户可见效果验收。
+
 完整条目位于 `memory/<name>.md`，均以事实、原因（Why）和应用方法（How to apply）记录。
+
+- [[face-motion-visible-acceptance]]

@@ -1,0 +1,66 @@
+{
+  "verifiedAt": "2026-11-06",
+  "repository": "https://github.com/ChillyHub/Unity_StarRail_CRP_Sample",
+  "commit": "d88af8ef9c092fda787de3120db5b754343e42b1",
+  "credits": [
+    "miHoYo / HoYoverse",
+    "ChillyHub reference project"
+  ],
+  "repositoryLicense": "GPL-3.0",
+  "assetRights": "README credits character models, textures and animations to miHoYo. Separate redistribution permission for game assets was not established.",
+  "usage": "Local research and validation only. Source and derived assets remain under LocalOnly; do not upload or publish.",
+  "sourceFormat": "Generic Transform AnimationClips; source FBX has no animation takes.",
+  "conversion": "AvatarBuilder and HumanPoseHandler using bind-pose source skeleton, 60 Hz sampling of only Walk and Run; five-second budget. Existing dance clip copied with loopTime enabled.",
+  "preparationSeconds": 1.8673375,
+  "gitLfs": "3.8.0 available; 134255184-byte Player_Maid_Mar_7th_00.fbx LFS object deliberately not downloaded.",
+  "inputs": [
+    {
+      "path": "UnityProject/Assets/LocalOnly/march7th-train/locomotion/source/Fbx_Maid_Mar_7th.fbx",
+      "bytes": 6573104,
+      "sha256": "94c2e2c297032bf558ebf2c0fea8dd04af1edb9ce4c4dde626e4238d7ec8ac93",
+      "sourceUrl": "https://github.com/ChillyHub/Unity_StarRail_CRP_Sample/blob/d88af8ef9c092fda787de3120db5b754343e42b1/Assets/Unity_StarRail_CRP_Sample/Characters/Mar_7th/Models/Fbx_Maid_Mar_7th.fbx"
+    },
+    {
+      "path": "UnityProject/Assets/LocalOnly/march7th-train/locomotion/source/Avatar_Maid_Adv_Ani_Walk.anim",
+      "bytes": 322368,
+      "sha256": "78d56add3b1b1e4facd683b8df1c1ce3e32d64ba2fe0bc3ebd9c88d401cc3960",
+      "sourceUrl": "https://github.com/ChillyHub/Unity_StarRail_CRP_Sample/blob/d88af8ef9c092fda787de3120db5b754343e42b1/Assets/Unity_StarRail_CRP_Sample/Characters/Mar_7th/Animations/Player/Avatar_Maid_Adv_Ani_Walk.anim"
+    },
+    {
+      "path": "UnityProject/Assets/LocalOnly/march7th-train/locomotion/source/Avatar_Maid_Adv_Ani_Run.anim",
+      "bytes": 343287,
+      "sha256": "998f2ea334597f8e7996c969f8f325ee04c3102147f5c39f8451f2d5755b049c",
+      "sourceUrl": "https://github.com/ChillyHub/Unity_StarRail_CRP_Sample/blob/d88af8ef9c092fda787de3120db5b754343e42b1/Assets/Unity_StarRail_CRP_Sample/Characters/Mar_7th/Animations/Player/Avatar_Maid_Adv_Ani_Run.anim"
+    }
+  ],
+  "derived": [
+    {
+      "path": "UnityProject/Assets/LocalOnly/march7th-train/locomotion/Walk.anim",
+      "bytes": 3859559,
+      "sha256": "7d8a07b7f9671c1fdf35eb10a3fa37f519bebda0212372796b01d8f62d00d5d8"
+    },
+    {
+      "path": "UnityProject/Assets/LocalOnly/march7th-train/locomotion/Run.anim",
+      "bytes": 1984740,
+      "sha256": "3a66e70174ded8f426614366153fe68e619e086455b05ffe54544c16db6f0982"
+    },
+    {
+      "path": "UnityProject/Assets/LocalOnly/march7th-train/locomotion/Dance.anim",
+      "bytes": 69837150,
+      "sha256": "f53ad65c62932907a1731153874faebd8c637f782df706674b1451223bb60c16"
+    },
+    {
+      "path": "UnityProject/Assets/LocalOnly/march7th-train/locomotion/Locomotion.controller",
+      "bytes": 3610,
+      "sha256": "0b33fb87f1d961b9fd90514702ef317f59dd8887258b8f7e1d17a094c6514ad4"
+    }
+  ],
+  "verification": {
+    "shortPlay": "UnityProject/tmp/locomotion/short-play-retry-result.txt",
+    "shortPlayPassed": true,
+    "firstShortPlayFailed": "Temporary test component activation did not complete; retried after explicit enable handoff. Original failed result preserved.",
+    "actualWalkRunPhysics": "UnityProject/tmp/locomotion/validation-real-walk-run.json",
+    "actualWalkRunPhysicsPassed": false,
+    "physicsIssue": "37.408 mm maximum capsule tip penetration and 2.101887 maximum horizontal strain; handed to secondary-motion task for repair."
+  }
+}

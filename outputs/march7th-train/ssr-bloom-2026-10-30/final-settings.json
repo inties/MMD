@@ -1,0 +1,70 @@
+{
+  "date": "2026-10-30",
+  "scene": "Assets/LocalOnly/march7th-train/generated/Work.unity",
+  "source": "Unity MCP execute_code, actual URP camera render in Edit mode",
+  "capture": {
+    "width": 1600,
+    "height": 900,
+    "hdrFormat": "ARGBHalf Linear",
+    "pngReadback": "ARGB32 sRGB",
+    "msaa": 4,
+    "comparison": "Same camera, current reflection cubemap held constant; original and calibrated material/Volume parameters compared"
+  },
+  "materials": [
+    {
+      "texture": "Tex_0033",
+      "color": [
+        1.35,
+        1.35,
+        1.4
+      ],
+      "smoothness": -1.0
+    },
+    {
+      "texture": "Tex_0008",
+      "color": [
+        1.12,
+        1.06,
+        0.91
+      ],
+      "smoothness": 0.94
+    }
+  ],
+  "bloom": {
+    "intensity": 0.5,
+    "threshold": 0.9,
+    "width": 240,
+    "height": 135,
+    "kernels": [
+      6,
+      8,
+      12,
+      20
+    ]
+  },
+  "ssr": {
+    "algorithm": "Approximation",
+    "enabled": "Enabled",
+    "minSmoothness": 0.85,
+    "fadeSmoothness": 1.0,
+    "edgeFade": 0.12,
+    "thickness": 0.12,
+    "maxStep": 128
+  },
+  "comparisonCamera": {
+    "position": [
+      0.0,
+      1.55,
+      14.0
+    ],
+    "target": [
+      0.0,
+      2.8,
+      -10.0
+    ],
+    "fov": 58
+  },
+  "verifiedAfterSceneReload": true,
+  "observedSceneDirty": true,
+  "observedCameraPosition": "(0.12, 1.29, 3.38)"
+}

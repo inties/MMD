@@ -1,0 +1,63 @@
+{
+  "date": "2026-10-30",
+  "scene": "Assets/LocalOnly/march7th-train/generated/Work.unity",
+  "shaderRevision": "bf44567f389834b8be5e3095e5ff507caa8764fb",
+  "shaderModified": false,
+  "referenceResourceRevision": "d88af8ef9c092fda787de3120db5b754343e42b1",
+  "sourceLight": "Ceiling light 0.4",
+  "sourcePosition": [
+    0,
+    3.42,
+    2.62
+  ],
+  "sourceIntensity": 14,
+  "sourceRange": 6,
+  "keyMaximumIntensity": 1,
+  "characterFillIntensity": 0.12,
+  "faceShadowColor": [
+    0.93,
+    0.8,
+    0.85
+  ],
+  "bodyAndHairSpecularDefaults": {
+    "intensity": 1,
+    "shininess": 10,
+    "roughness": 0.02
+  },
+  "automaticUpdate": {
+    "angleErrorDegrees": 0.0,
+    "intensityAtSource7AndXMinus1": 0.4639499
+  },
+  "specularDifference": {
+    "front": {
+      "pixelsAbove3Of255": 4907,
+      "maximumChannelDifference": 70.0
+    },
+    "orbit": {
+      "pixelsAbove3Of255": 4530,
+      "maximumChannelDifference": 68.0
+    }
+  },
+  "headTurn": "35 degree world yaw, temporary skinned character clone to avoid same-frame skinning cache; shader head forward (0.57,0,0.82).",
+  "textureFinding": "Original MMD hair PNG and supplied hair TGA have identical RGB pixels; retained their painted highlights.",
+  "limits": [
+    "Pinned fan-made shader, not verified official game implementation or original material parameters.",
+    "Selected point light is approximated by a capped directional key at the character head.",
+    "Environment occlusion of the stylized key remains excluded; this is not point-light shadow mapping.",
+    "FaceMap nose transition and MMD geometry are visually adapted, not proven identical to the game.",
+    "Static controlled GPU renders and one head pose checked; full animation/video acceptance remains separate."
+  ],
+  "images": [
+    "current-full.png",
+    "current-face.png",
+    "key-negative-x.png",
+    "key-positive-x.png",
+    "key-dim.png",
+    "key-off-with-fill.png",
+    "specular-on.png",
+    "specular-off.png",
+    "camera-orbit-specular-on.png",
+    "camera-orbit-specular-off.png",
+    "head-turn.png"
+  ]
+}
